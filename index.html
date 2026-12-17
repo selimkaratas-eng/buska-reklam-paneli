@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buska oyunları: reklam paneli</title><meta name="robots" content="noindex">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<style>
+:root{--font-anthropic-sans:system-ui,-apple-system,"Segoe UI",sans-serif;--font-anthropic-serif:Georgia,"Times New Roman",serif;
+--color-bg:#faf9f5;--color-panel:#fff;--color-fg:#1f1e1b;--color-fg-muted:#6b6862;--color-border-line:#e3e0d8;
+--color-ok:#2f7d4f;--color-bad:#b3402e;--color-warn:#a86b00;--cds-text-secondary:#6b6862;--cds-border:#e3e0d8;
+--cds-radius:10px;--cds-pad-md:12px;--cds-pad-lg:18px;--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:14px;--cds-gap-lg:24px;
+--cds-font-size-body:15px;--cds-font-size-caption:13px;--cds-font-size-heading:19px;--cds-font-weight-medium:600;
+--cds-chart-axis:#b9b5ac;--cds-chart-grid:#ece9e2;--cds-chart-reference:#8a867e;--cds-surface-popover:#fff;--cds-shadow-popover:0 4px 16px rgba(0,0,0,.12)}
+@media(prefers-color-scheme:dark){:root{--color-bg:#1c1b19;--color-panel:#262522;--color-fg:#ece9e2;--color-fg-muted:#a29e96;--color-border-line:#3a3834;
+--cds-text-secondary:#a29e96;--cds-border:#3a3834;--cds-chart-axis:#5a5750;--cds-chart-grid:#33312d;--cds-surface-popover:#2c2b28;--color-ok:#5cb27e;--color-bad:#e0705c;--color-warn:#d9a03a}}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var(--font-anthropic-sans)}
+body>.bk{max-width:1100px;margin:0 auto;padding:28px 18px 60px}
+.dash-skeleton{opacity:.4}
+</style>
+<script>window.__DATA__={"gads": [{"Tarih": "2026-11-14", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "KSA", "Kampanya": "jam_google_and_ksa_ua_install_2611", "Harcama": "677", "Gosterim": "5490", "Tiklama": "415", "Yukleme": "41"}, {"Tarih": "2026-11-14", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Mısır", "Kampanya": "jam_google_and_eg_ua_install_2611", "Harcama": "554", "Gosterim": "7105", "Tiklama": "639", "Yukleme": "44"}, {"Tarih": "2026-11-15", "Oyun": "Golfmatik", "Platform": "Android", "Ulke": "KSA+BAE", "Kampanya": "golf_google_and_ksauae_ua_install", "Harcama": "608", "Gosterim": "4403", "Tiklama": "344", "Yukleme": "23"}, {"Tarih": "2026-11-15", "Oyun": "Golfmatik", "Platform": "iOS", "Ulke": "KSA+BAE", "Kampanya": "golf_google_ios_ksauae_ua_install", "Harcama": "598", "Gosterim": "3741", "Tiklama": "461", "Yukleme": "3"}, {"Tarih": "2026-11-15", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "KSA", "Kampanya": "jam_google_and_ksa_ua_install_2611", "Harcama": "706", "Gosterim": "7519", "Tiklama": "396", "Yukleme": "95"}, {"Tarih": "2026-11-15", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Mısır", "Kampanya": "jam_google_and_eg_ua_install_2611", "Harcama": "475", "Gosterim": "5501", "Tiklama": "558", "Yukleme": "36"}, {"Tarih": "2026-11-15", "Oyun": "JamFixer", "Platform": "iOS", "Ulke": "KSA", "Kampanya": "jam_google_ios_ksa_ua_install_2611", "Harcama": "934", "Gosterim": "3790", "Tiklama": "155", "Yukleme": "12"}, {"Tarih": "2026-11-15", "Oyun": "JamFixer", "Platform": "iOS", "Ulke": "Mısır", "Kampanya": "jam_google_ios_eg_ua_install_2611", "Harcama": "578", "Gosterim": "6989", "Tiklama": "245", "Yukleme": "2"}, {"Tarih": "2026-11-16", "Oyun": "Golfmatik", "Platform": "Android", "Ulke": "KSA+BAE", "Kampanya": "golf_google_and_ksauae_ua_install", "Harcama": "529", "Gosterim": "2643", "Tiklama": "221", "Yukleme": "34"}, {"Tarih": "2026-11-16", "Oyun": "Golfmatik", "Platform": "iOS", "Ulke": "KSA+BAE", "Kampanya": "golf_google_ios_ksauae_ua_install", "Harcama": "617", "Gosterim": "5277", "Tiklama": "427", "Yukleme": "9"}, {"Tarih": "2026-11-16", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "KSA", "Kampanya": "jam_google_and_ksa_ua_install_2611", "Harcama": "755", "Gosterim": "9278", "Tiklama": "485", "Yukleme": "109"}, {"Tarih": "2026-11-16", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Mısır", "Kampanya": "jam_google_and_eg_ua_install_2611", "Harcama": "487", "Gosterim": "21285", "Tiklama": "1341", "Yukleme": "195"}, {"Tarih": "2026-11-16", "Oyun": "JamFixer", "Platform": "iOS", "Ulke": "KSA", "Kampanya": "jam_google_ios_ksa_ua_install_2611", "Harcama": "747", "Gosterim": "2493", "Tiklama": "121", "Yukleme": "13"}, {"Tarih": "2026-11-16", "Oyun": "JamFixer", "Platform": "iOS", "Ulke": "Mısır", "Kampanya": "jam_google_ios_eg_ua_install_2611", "Harcama": "495", "Gosterim": "7475", "Tiklama": "276", "Yukleme": "14"}, {"Tarih": "2026-11-17", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Filipinler", "Kampanya": "aw_google_and_ph_ua_install_2611", "Harcama": "13", "Gosterim": "67", "Tiklama": "7", "Yukleme": "2"}, {"Tarih": "2026-11-17", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Türkiye", "Kampanya": "aw_google_and_tr_ua_install_2611", "Harcama": "128", "Gosterim": "627", "Tiklama": "85", "Yukleme": "4"}, {"Tarih": "2026-11-17", "Oyun": "Golfmatik", "Platform": "Android", "Ulke": "KSA+BAE", "Kampanya": "golf_google_and_ksauae_ua_install", "Harcama": "612", "Gosterim": "7271", "Tiklama": "283", "Yukleme": "112"}, {"Tarih": "2026-11-17", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "KSA", "Kampanya": "jam_google_and_ksa_ua_install_2611", "Harcama": "788", "Gosterim": "13339", "Tiklama": "543", "Yukleme": "194"}, {"Tarih": "2026-11-17", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Mısır", "Kampanya": "jam_google_and_eg_ua_install_2611", "Harcama": "505", "Gosterim": "17401", "Tiklama": "1303", "Yukleme": "212"}, {"Tarih": "2026-11-18", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Filipinler", "Kampanya": "aw_google_and_ph_ua_install_2611", "Harcama": "1304", "Gosterim": "13364", "Tiklama": "1016", "Yukleme": "43"}, {"Tarih": "2026-11-18", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Türkiye", "Kampanya": "aw_google_and_tr_ua_install_2611", "Harcama": "1173", "Gosterim": "4120", "Tiklama": "510", "Yukleme": "44"}, {"Tarih": "2026-11-18", "Oyun": "Golfmatik", "Platform": "Android", "Ulke": "KSA+BAE", "Kampanya": "golf_google_and_ksauae_ua_install", "Harcama": "626", "Gosterim": "9019", "Tiklama": "321", "Yukleme": "131"}, {"Tarih": "2026-11-18", "Oyun": "Golfmatik", "Platform": "iOS", "Ulke": "KSA+BAE", "Kampanya": "golf_google_ios_ksauae_ua_install", "Harcama": "626", "Gosterim": "2040", "Tiklama": "61", "Yukleme": "4"}, {"Tarih": "2026-11-18", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "KSA", "Kampanya": "jam_google_and_ksa_ua_install_2611", "Harcama": "769", "Gosterim": "15547", "Tiklama": "543", "Yukleme": "206"}, {"Tarih": "2026-11-18", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Mısır", "Kampanya": "jam_google_and_eg_ua_install_2611", "Harcama": "515", "Gosterim": "20730", "Tiklama": "1098", "Yukleme": "272"}, {"Tarih": "2026-11-18", "Oyun": "JamFixer", "Platform": "iOS", "Ulke": "KSA", "Kampanya": "jam_google_ios_ksa_ua_install_2611", "Harcama": "739", "Gosterim": "2374", "Tiklama": "136", "Yukleme": "5"}, {"Tarih": "2026-11-19", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Filipinler", "Kampanya": "aw_google_and_ph_ua_install_2611", "Harcama": "705", "Gosterim": "27757", "Tiklama": "730", "Yukleme": "43"}, {"Tarih": "2026-11-19", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Türkiye", "Kampanya": "aw_google_and_tr_ua_install_2611", "Harcama": "690", "Gosterim": "2016", "Tiklama": "246", "Yukleme": "13"}, {"Tarih": "2026-11-19", "Oyun": "Golfmatik", "Platform": "Android", "Ulke": "KSA+BAE", "Kampanya": "golf_google_and_ksauae_ua_install", "Harcama": "646", "Gosterim": "11819", "Tiklama": "352", "Yukleme": "168"}, {"Tarih": "2026-11-19", "Oyun": "Golfmatik", "Platform": "iOS", "Ulke": "KSA+BAE", "Kampanya": "golf_google_ios_ksauae_ua_install", "Harcama": "617", "Gosterim": "1662", "Tiklama": "30", "Yukleme": "4"}, {"Tarih": "2026-11-19", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "KSA", "Kampanya": "jam_google_and_ksa_ua_install_2611", "Harcama": "906", "Gosterim": "17755", "Tiklama": "644", "Yukleme": "259"}, {"Tarih": "2026-11-19", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Mısır", "Kampanya": "jam_google_and_eg_ua_install_2611", "Harcama": "598", "Gosterim": "25752", "Tiklama": "1155", "Yukleme": "402"}, {"Tarih": "2026-11-19", "Oyun": "JamFixer", "Platform": "iOS", "Ulke": "KSA", "Kampanya": "jam_google_ios_ksa_ua_install_2611", "Harcama": "726", "Gosterim": "2227", "Tiklama": "97", "Yukleme": "6"}, {"Tarih": "2026-11-20", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Filipinler", "Kampanya": "aw_google_and_ph_ua_install_2611", "Harcama": "683", "Gosterim": "46896", "Tiklama": "1424", "Yukleme": "73"}, {"Tarih": "2026-11-20", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Türkiye", "Kampanya": "aw_google_and_tr_ua_install_2611", "Harcama": "676", "Gosterim": "17739", "Tiklama": "504", "Yukleme": "35"}, {"Tarih": "2026-11-20", "Oyun": "Golfmatik", "Platform": "Android", "Ulke": "KSA+BAE", "Kampanya": "golf_google_and_ksauae_ua_install", "Harcama": "605", "Gosterim": "13123", "Tiklama": "434", "Yukleme": "238"}, {"Tarih": "2026-11-20", "Oyun": "Golfmatik", "Platform": "iOS", "Ulke": "KSA+BAE", "Kampanya": "golf_google_ios_ksauae_ua_install", "Harcama": "627", "Gosterim": "1319", "Tiklama": "41", "Yukleme": "1"}, {"Tarih": "2026-11-20", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "KSA", "Kampanya": "jam_google_and_ksa_ua_install_2611", "Harcama": "1001", "Gosterim": "35647", "Tiklama": "1073", "Yukleme": "390"}, {"Tarih": "2026-11-20", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Mısır", "Kampanya": "jam_google_and_eg_ua_install_2611", "Harcama": "670", "Gosterim": "51461", "Tiklama": "2002", "Yukleme": "657"}, {"Tarih": "2026-11-20", "Oyun": "JamFixer", "Platform": "iOS", "Ulke": "KSA", "Kampanya": "jam_google_ios_ksa_ua_install_2611", "Harcama": "730", "Gosterim": "2354", "Tiklama": "116", "Yukleme": "8"}, {"Tarih": "2026-11-21", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Filipinler", "Kampanya": "aw_google_and_ph_ua_install_2611", "Harcama": "675", "Gosterim": "39093", "Tiklama": "1553", "Yukleme": "99"}, {"Tarih": "2026-11-21", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Türkiye", "Kampanya": "aw_google_and_tr_ua_install_2611", "Harcama": "667", "Gosterim": "44756", "Tiklama": "946", "Yukleme": "55"}, {"Tarih": "2026-11-21", "Oyun": "Golfmatik", "Platform": "Android", "Ulke": "KSA+BAE", "Kampanya": "golf_google_and_ksauae_ua_install", "Harcama": "667", "Gosterim": "17739", "Tiklama": "494", "Yukleme": "263"}, {"Tarih": "2026-11-21", "Oyun": "Golfmatik", "Platform": "iOS", "Ulke": "KSA+BAE", "Kampanya": "golf_google_ios_ksauae_ua_install", "Harcama": "620", "Gosterim": "1224", "Tiklama": "35", "Yukleme": "6"}, {"Tarih": "2026-11-21", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "KSA", "Kampanya": "jam_google_and_ksa_ua_install_2611", "Harcama": "979", "Gosterim": "36062", "Tiklama": "1117", "Yukleme": "349"}, {"Tarih": "2026-11-21", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Mısır", "Kampanya": "jam_google_and_eg_ua_install_2611", "Harcama": "662", "Gosterim": "53529", "Tiklama": "2007", "Yukleme": "580"}, {"Tarih": "2026-11-21", "Oyun": "JamFixer", "Platform": "iOS", "Ulke": "KSA", "Kampanya": "jam_google_ios_ksa_ua_install_2611", "Harcama": "747", "Gosterim": "2827", "Tiklama": "130", "Yukleme": "7"}, {"Tarih": "2026-11-22", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Filipinler", "Kampanya": "aw_google_and_ph_ua_install_2611", "Harcama": "770", "Gosterim": "27935", "Tiklama": "1563", "Yukleme": "109"}, {"Tarih": "2026-11-22", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Türkiye", "Kampanya": "aw_google_and_tr_ua_install_2611", "Harcama": "780", "Gosterim": "34123", "Tiklama": "867", "Yukleme": "60"}, {"Tarih": "2026-11-22", "Oyun": "Golfmatik", "Platform": "Android", "Ulke": "KSA+BAE", "Kampanya": "golf_google_and_ksauae_ua_install", "Harcama": "622", "Gosterim": "21103", "Tiklama": "554", "Yukleme": "258"}, {"Tarih": "2026-11-22", "Oyun": "Golfmatik", "Platform": "iOS", "Ulke": "KSA+BAE", "Kampanya": "golf_google_ios_ksauae_ua_install", "Harcama": "617", "Gosterim": "1711", "Tiklama": "42", "Yukleme": "6"}, {"Tarih": "2026-11-22", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "KSA", "Kampanya": "jam_google_and_ksa_ua_install_2611", "Harcama": "976", "Gosterim": "33360", "Tiklama": "990", "Yukleme": "352"}, {"Tarih": "2026-11-22", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Mısır", "Kampanya": "jam_google_and_eg_ua_install_2611", "Harcama": "661", "Gosterim": "50072", "Tiklama": "1780", "Yukleme": "608"}, {"Tarih": "2026-11-22", "Oyun": "JamFixer", "Platform": "iOS", "Ulke": "KSA", "Kampanya": "jam_google_ios_ksa_ua_install_2611", "Harcama": "760", "Gosterim": "3391", "Tiklama": "161", "Yukleme": "13"}, {"Tarih": "2026-11-23", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Filipinler", "Kampanya": "aw_google_and_ph_ua_install_2611", "Harcama": "739", "Gosterim": "25620", "Tiklama": "1402", "Yukleme": "80"}, {"Tarih": "2026-11-23", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Türkiye", "Kampanya": "aw_google_and_tr_ua_install_2611", "Harcama": "735", "Gosterim": "29578", "Tiklama": "765", "Yukleme": "47"}, {"Tarih": "2026-11-23", "Oyun": "Golfmatik", "Platform": "Android", "Ulke": "KSA+BAE", "Kampanya": "golf_google_and_ksauae_ua_install", "Harcama": "602", "Gosterim": "17103", "Tiklama": "465", "Yukleme": "237"}, {"Tarih": "2026-11-23", "Oyun": "Golfmatik", "Platform": "iOS", "Ulke": "KSA+BAE", "Kampanya": "golf_google_ios_ksauae_ua_install", "Harcama": "599", "Gosterim": "2013", "Tiklama": "59", "Yukleme": "4"}, {"Tarih": "2026-11-23", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "KSA", "Kampanya": "jam_google_and_ksa_ua_install_2611", "Harcama": "970", "Gosterim": "34706", "Tiklama": "960", "Yukleme": "333"}, {"Tarih": "2026-11-23", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Mısır", "Kampanya": "jam_google_and_eg_ua_install_2611", "Harcama": "655", "Gosterim": "54139", "Tiklama": "1809", "Yukleme": "573"}, {"Tarih": "2026-11-23", "Oyun": "JamFixer", "Platform": "iOS", "Ulke": "KSA", "Kampanya": "jam_google_ios_ksa_ua_install_2611", "Harcama": "762", "Gosterim": "4696", "Tiklama": "243", "Yukleme": "12"}, {"Tarih": "2026-11-24", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Filipinler", "Kampanya": "aw_google_and_ph_ua_install_2611", "Harcama": "793", "Gosterim": "14731", "Tiklama": "1246", "Yukleme": "103"}, {"Tarih": "2026-11-24", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Türkiye", "Kampanya": "aw_google_and_tr_ua_install_2611", "Harcama": "693", "Gosterim": "14662", "Tiklama": "672", "Yukleme": "49"}, {"Tarih": "2026-11-24", "Oyun": "Golfmatik", "Platform": "Android", "Ulke": "KSA+BAE", "Kampanya": "golf_google_and_ksauae_ua_install", "Harcama": "723", "Gosterim": "22126", "Tiklama": "569", "Yukleme": "293"}, {"Tarih": "2026-11-24", "Oyun": "Golfmatik", "Platform": "iOS", "Ulke": "KSA+BAE", "Kampanya": "golf_google_ios_ksauae_ua_install", "Harcama": "532", "Gosterim": "1485", "Tiklama": "34", "Yukleme": "4"}, {"Tarih": "2026-11-24", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "KSA", "Kampanya": "jam_google_and_ksa_ua_install_2611", "Harcama": "1105", "Gosterim": "36710", "Tiklama": "1053", "Yukleme": "384"}, {"Tarih": "2026-11-24", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Mısır", "Kampanya": "jam_google_and_eg_ua_install_2611", "Harcama": "657", "Gosterim": "53407", "Tiklama": "1917", "Yukleme": "592"}, {"Tarih": "2026-11-24", "Oyun": "JamFixer", "Platform": "iOS", "Ulke": "KSA", "Kampanya": "jam_google_ios_ksa_ua_install_2611", "Harcama": "609", "Gosterim": "3589", "Tiklama": "184", "Yukleme": "6"}, {"Tarih": "2026-11-25", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Filipinler", "Kampanya": "aw_google_and_ph_ua_install_2611", "Harcama": "921", "Gosterim": "17646", "Tiklama": "1351", "Yukleme": "112"}, {"Tarih": "2026-11-25", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Türkiye", "Kampanya": "aw_google_and_tr_ua_install_2611", "Harcama": "664", "Gosterim": "13384", "Tiklama": "598", "Yukleme": "51"}, {"Tarih": "2026-11-25", "Oyun": "Golfmatik", "Platform": "Android", "Ulke": "KSA+BAE", "Kampanya": "golf_google_and_ksauae_ua_install", "Harcama": "846", "Gosterim": "24634", "Tiklama": "598", "Yukleme": "311"}, {"Tarih": "2026-11-25", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "KSA", "Kampanya": "jam_google_and_ksa_ua_install_2611", "Harcama": "1313", "Gosterim": "41417", "Tiklama": "1153", "Yukleme": "399"}, {"Tarih": "2026-11-25", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Mısır", "Kampanya": "jam_google_and_eg_ua_install_2611", "Harcama": "641", "Gosterim": "50110", "Tiklama": "1729", "Yukleme": "583"}, {"Tarih": "2026-11-25", "Oyun": "JamFixer", "Platform": "iOS", "Ulke": "KSA", "Kampanya": "jam_google_ios_ksa_ua_install_2611", "Harcama": "497", "Gosterim": "2891", "Tiklama": "155", "Yukleme": "9"}, {"Tarih": "2026-11-26", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Filipinler", "Kampanya": "aw_google_and_ph_ua_install_2611", "Harcama": "925", "Gosterim": "18015", "Tiklama": "1274", "Yukleme": "110"}, {"Tarih": "2026-11-26", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Türkiye", "Kampanya": "aw_google_and_tr_ua_install_2611", "Harcama": "570", "Gosterim": "9623", "Tiklama": "526", "Yukleme": "43"}, {"Tarih": "2026-11-26", "Oyun": "Golfmatik", "Platform": "Android", "Ulke": "KSA+BAE", "Kampanya": "golf_google_and_ksauae_ua_install", "Harcama": "851", "Gosterim": "27573", "Tiklama": "641", "Yukleme": "302"}, {"Tarih": "2026-11-26", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "KSA", "Kampanya": "jam_google_and_ksa_ua_install_2611", "Harcama": "1279", "Gosterim": "38474", "Tiklama": "1116", "Yukleme": "399"}, {"Tarih": "2026-11-26", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Mısır", "Kampanya": "jam_google_and_eg_ua_install_2611", "Harcama": "628", "Gosterim": "48895", "Tiklama": "1813", "Yukleme": "584"}, {"Tarih": "2026-11-26", "Oyun": "JamFixer", "Platform": "iOS", "Ulke": "KSA", "Kampanya": "jam_google_ios_ksa_ua_install_2611", "Harcama": "492", "Gosterim": "3330", "Tiklama": "153", "Yukleme": "8"}, {"Tarih": "2026-11-27", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Filipinler", "Kampanya": "aw_google_and_ph_ua_install_2611", "Harcama": "906", "Gosterim": "21686", "Tiklama": "1318", "Yukleme": "105"}, {"Tarih": "2026-11-27", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Türkiye", "Kampanya": "aw_google_and_tr_ua_install_2611", "Harcama": "582", "Gosterim": "11139", "Tiklama": "543", "Yukleme": "50"}, {"Tarih": "2026-11-27", "Oyun": "Golfmatik", "Platform": "Android", "Ulke": "KSA+BAE", "Kampanya": "golf_google_and_ksauae_ua_install", "Harcama": "824", "Gosterim": "23840", "Tiklama": "626", "Yukleme": "198"}, {"Tarih": "2026-11-27", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "KSA", "Kampanya": "jam_google_and_ksa_ua_install_2611", "Harcama": "1245", "Gosterim": "36122", "Tiklama": "1112", "Yukleme": "408"}, {"Tarih": "2026-11-27", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Mısır", "Kampanya": "jam_google_and_eg_ua_install_2611", "Harcama": "620", "Gosterim": "51357", "Tiklama": "1800", "Yukleme": "613"}, {"Tarih": "2026-11-27", "Oyun": "JamFixer", "Platform": "iOS", "Ulke": "KSA", "Kampanya": "jam_google_ios_ksa_ua_install_2611", "Harcama": "485", "Gosterim": "2585", "Tiklama": "161", "Yukleme": "6"}, {"Tarih": "2026-11-28", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Filipinler", "Kampanya": "aw_google_and_ph_ua_install_2611", "Harcama": "897", "Gosterim": "20264", "Tiklama": "1200", "Yukleme": "86"}, {"Tarih": "2026-11-28", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Türkiye", "Kampanya": "aw_google_and_tr_ua_install_2611", "Harcama": "589", "Gosterim": "11764", "Tiklama": "531", "Yukleme": "51"}, {"Tarih": "2026-11-28", "Oyun": "Golfmatik", "Platform": "Android", "Ulke": "KSA+BAE", "Kampanya": "golf_google_and_ksauae_ua_install", "Harcama": "810", "Gosterim": "24078", "Tiklama": "637", "Yukleme": "214"}, {"Tarih": "2026-11-28", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "KSA", "Kampanya": "jam_google_and_ksa_ua_install_2611", "Harcama": "1199", "Gosterim": "34029", "Tiklama": "1002", "Yukleme": "413"}, {"Tarih": "2026-11-28", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Mısır", "Kampanya": "jam_google_and_eg_ua_install_2611", "Harcama": "578", "Gosterim": "45120", "Tiklama": "1429", "Yukleme": "551"}, {"Tarih": "2026-11-28", "Oyun": "JamFixer", "Platform": "iOS", "Ulke": "KSA", "Kampanya": "jam_google_ios_ksa_ua_install_2611", "Harcama": "482", "Gosterim": "2101", "Tiklama": "115", "Yukleme": "7"}, {"Tarih": "2026-11-29", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Filipinler", "Kampanya": "aw_google_and_ph_ua_install_2611", "Harcama": "876", "Gosterim": "23223", "Tiklama": "1255", "Yukleme": "107"}, {"Tarih": "2026-11-29", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Türkiye", "Kampanya": "aw_google_and_tr_ua_install_2611", "Harcama": "573", "Gosterim": "10906", "Tiklama": "527", "Yukleme": "44"}, {"Tarih": "2026-11-29", "Oyun": "Golfmatik", "Platform": "Android", "Ulke": "KSA+BAE", "Kampanya": "golf_google_and_ksauae_ua_install", "Harcama": "768", "Gosterim": "25872", "Tiklama": "601", "Yukleme": "233"}, {"Tarih": "2026-11-29", "Oyun": "JamFixer", "Platform": "iOS", "Ulke": "KSA", "Kampanya": "jam_google_ios_ksa_ua_install_2611", "Harcama": "450", "Gosterim": "2715", "Tiklama": "117", "Yukleme": "10"}, {"Tarih": "2026-11-30", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Filipinler", "Kampanya": "aw_google_and_ph_ua_install_2611", "Harcama": "818", "Gosterim": "21409", "Tiklama": "1070", "Yukleme": "87"}, {"Tarih": "2026-11-30", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Türkiye", "Kampanya": "aw_google_and_tr_ua_install_2611", "Harcama": "537", "Gosterim": "9056", "Tiklama": "390", "Yukleme": "33"}, {"Tarih": "2026-12-08", "Oyun": "Splashbeard", "Platform": "Android", "Ulke": "KSA+Mısır+BAE", "Kampanya": "splash_google_and_sa_eg_ae_ua_install_2612", "Harcama": "978", "Gosterim": "13801", "Tiklama": "1601", "Yukleme": "56"}, {"Tarih": "2026-12-09", "Oyun": "Golfmatik", "Platform": "Android", "Ulke": "KSA+BAE", "Kampanya": "golf_google_and_ksauae_ua_install", "Harcama": "1512", "Gosterim": "25785", "Tiklama": "501", "Yukleme": "114"}, {"Tarih": "2026-12-09", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "KSA", "Kampanya": "jam_google_and_ksa_ua_install_2611", "Harcama": "1241", "Gosterim": "16344", "Tiklama": "468", "Yukleme": "142"}, {"Tarih": "2026-12-09", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Mısır", "Kampanya": "jam_google_and_eg_ua_install_2611", "Harcama": "917", "Gosterim": "8035", "Tiklama": "662", "Yukleme": "55"}, {"Tarih": "2026-12-09", "Oyun": "JamFixer", "Platform": "iOS", "Ulke": "KSA", "Kampanya": "jam_google_ios_ksa_ua_install_2611", "Harcama": "12", "Gosterim": "68", "Tiklama": "2", "Yukleme": "0"}, {"Tarih": "2026-12-09", "Oyun": "Splashbeard", "Platform": "Android", "Ulke": "KSA+Mısır+BAE", "Kampanya": "splash_google_and_sa_eg_ae_ua_install_2612", "Harcama": "1025", "Gosterim": "19131", "Tiklama": "1523", "Yukleme": "109"}, {"Tarih": "2026-12-10", "Oyun": "Golfmatik", "Platform": "Android", "Ulke": "KSA+BAE", "Kampanya": "golf_google_and_ksauae_ua_install", "Harcama": "1573", "Gosterim": "34973", "Tiklama": "657", "Yukleme": "164"}, {"Tarih": "2026-12-10", "Oyun": "Golfmatik", "Platform": "iOS", "Ulke": "KSA+BAE", "Kampanya": "golf_google_ios_ksauae_ua_install", "Harcama": "3", "Gosterim": "60", "Tiklama": "1", "Yukleme": "0"}, {"Tarih": "2026-12-10", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Brezilya", "Kampanya": "jam_google_and_br_ua_install_2612", "Harcama": "430", "Gosterim": "4135", "Tiklama": "173", "Yukleme": "53"}, {"Tarih": "2026-12-10", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "KSA", "Kampanya": "jam_google_and_ksa_ua_install_2611", "Harcama": "1254", "Gosterim": "24506", "Tiklama": "719", "Yukleme": "255"}, {"Tarih": "2026-12-10", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Meksika", "Kampanya": "jam_google_and_mx_ua_install_2612", "Harcama": "440", "Gosterim": "3274", "Tiklama": "154", "Yukleme": "40"}, {"Tarih": "2026-12-10", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Mısır", "Kampanya": "jam_google_and_eg_ua_install_2611", "Harcama": "806", "Gosterim": "35112", "Tiklama": "1451", "Yukleme": "266"}, {"Tarih": "2026-12-10", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Türkiye", "Kampanya": "jam_google_and_tr_ua_install_2612", "Harcama": "404", "Gosterim": "3095", "Tiklama": "165", "Yukleme": "38"}, {"Tarih": "2026-12-10", "Oyun": "JamFixer", "Platform": "iOS", "Ulke": "KSA", "Kampanya": "jam_google_ios_ksa_ua_install_2611", "Harcama": "589", "Gosterim": "3899", "Tiklama": "167", "Yukleme": "9"}, {"Tarih": "2026-12-10", "Oyun": "Splashbeard", "Platform": "Android", "Ulke": "KSA+Mısır+BAE", "Kampanya": "splash_google_and_sa_eg_ae_ua_install_2612", "Harcama": "1066", "Gosterim": "124052", "Tiklama": "1666", "Yukleme": "163"}, {"Tarih": "2026-12-11", "Oyun": "Golfmatik", "Platform": "Android", "Ulke": "KSA+BAE", "Kampanya": "golf_google_and_ksauae_ua_install", "Harcama": "1564", "Gosterim": "48100", "Tiklama": "910", "Yukleme": "292"}, {"Tarih": "2026-12-11", "Oyun": "Golfmatik", "Platform": "iOS", "Ulke": "KSA+BAE", "Kampanya": "golf_google_ios_ksauae_ua_install", "Harcama": "33", "Gosterim": "146", "Tiklama": "3", "Yukleme": "1"}, {"Tarih": "2026-12-11", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Brezilya", "Kampanya": "jam_google_and_br_ua_install_2612", "Harcama": "422", "Gosterim": "10242", "Tiklama": "578", "Yukleme": "245"}, {"Tarih": "2026-12-11", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "KSA", "Kampanya": "jam_google_and_ksa_ua_install_2611", "Harcama": "1246", "Gosterim": "32515", "Tiklama": "907", "Yukleme": "319"}, {"Tarih": "2026-12-11", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Meksika", "Kampanya": "jam_google_and_mx_ua_install_2612", "Harcama": "421", "Gosterim": "8343", "Tiklama": "412", "Yukleme": "205"}, {"Tarih": "2026-12-11", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Mısır", "Kampanya": "jam_google_and_eg_ua_install_2611", "Harcama": "824", "Gosterim": "49526", "Tiklama": "1781", "Yukleme": "500"}, {"Tarih": "2026-12-11", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Türkiye", "Kampanya": "jam_google_and_tr_ua_install_2612", "Harcama": "425", "Gosterim": "6569", "Tiklama": "211", "Yukleme": "38"}, {"Tarih": "2026-12-11", "Oyun": "JamFixer", "Platform": "iOS", "Ulke": "KSA", "Kampanya": "jam_google_ios_ksa_ua_install_2611", "Harcama": "312", "Gosterim": "2279", "Tiklama": "115", "Yukleme": "9"}, {"Tarih": "2026-12-11", "Oyun": "Splashbeard", "Platform": "Android", "Ulke": "KSA+Mısır+BAE", "Kampanya": "splash_google_and_sa_eg_ae_ua_install_2612", "Harcama": "1046", "Gosterim": "109037", "Tiklama": "1591", "Yukleme": "193"}, {"Tarih": "2026-12-12", "Oyun": "Golfmatik", "Platform": "Android", "Ulke": "KSA+BAE", "Kampanya": "golf_google_and_ksauae_ua_install", "Harcama": "1560", "Gosterim": "47241", "Tiklama": "902", "Yukleme": "309"}, {"Tarih": "2026-12-12", "Oyun": "Golfmatik", "Platform": "iOS", "Ulke": "KSA+BAE", "Kampanya": "golf_google_ios_ksauae_ua_install", "Harcama": "82", "Gosterim": "323", "Tiklama": "20", "Yukleme": "1"}, {"Tarih": "2026-12-12", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Brezilya", "Kampanya": "jam_google_and_br_ua_install_2612", "Harcama": "433", "Gosterim": "11234", "Tiklama": "597", "Yukleme": "247"}, {"Tarih": "2026-12-12", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "KSA", "Kampanya": "jam_google_and_ksa_ua_install_2611", "Harcama": "1229", "Gosterim": "33886", "Tiklama": "964", "Yukleme": "345"}, {"Tarih": "2026-12-12", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Meksika", "Kampanya": "jam_google_and_mx_ua_install_2612", "Harcama": "407", "Gosterim": "8937", "Tiklama": "392", "Yukleme": "190"}, {"Tarih": "2026-12-12", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Mısır", "Kampanya": "jam_google_and_eg_ua_install_2611", "Harcama": "818", "Gosterim": "52813", "Tiklama": "1613", "Yukleme": "485"}, {"Tarih": "2026-12-12", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Türkiye", "Kampanya": "jam_google_and_tr_ua_install_2612", "Harcama": "445", "Gosterim": "12473", "Tiklama": "468", "Yukleme": "156"}, {"Tarih": "2026-12-12", "Oyun": "JamFixer", "Platform": "iOS", "Ulke": "KSA", "Kampanya": "jam_google_ios_ksa_ua_install_2611", "Harcama": "334", "Gosterim": "2660", "Tiklama": "135", "Yukleme": "5"}, {"Tarih": "2026-12-12", "Oyun": "Splashbeard", "Platform": "Android", "Ulke": "KSA+Mısır+BAE", "Kampanya": "splash_google_and_sa_eg_ae_ua_install_2612", "Harcama": "1032", "Gosterim": "48599", "Tiklama": "1430", "Yukleme": "261"}, {"Tarih": "2026-12-13", "Oyun": "Golfmatik", "Platform": "Android", "Ulke": "KSA+BAE", "Kampanya": "golf_google_and_ksauae_ua_install", "Harcama": "1567", "Gosterim": "45540", "Tiklama": "940", "Yukleme": "330"}, {"Tarih": "2026-12-13", "Oyun": "Golfmatik", "Platform": "iOS", "Ulke": "KSA+BAE", "Kampanya": "golf_google_ios_ksauae_ua_install", "Harcama": "57", "Gosterim": "296", "Tiklama": "9", "Yukleme": "0"}, {"Tarih": "2026-12-13", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Brezilya", "Kampanya": "jam_google_and_br_ua_install_2612", "Harcama": "425", "Gosterim": "12543", "Tiklama": "586", "Yukleme": "214"}, {"Tarih": "2026-12-13", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "KSA", "Kampanya": "jam_google_and_ksa_ua_install_2611", "Harcama": "1259", "Gosterim": "31112", "Tiklama": "939", "Yukleme": "365"}, {"Tarih": "2026-12-13", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Meksika", "Kampanya": "jam_google_and_mx_ua_install_2612", "Harcama": "417", "Gosterim": "8856", "Tiklama": "418", "Yukleme": "175"}, {"Tarih": "2026-12-13", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Mısır", "Kampanya": "jam_google_and_eg_ua_install_2611", "Harcama": "805", "Gosterim": "54948", "Tiklama": "1839", "Yukleme": "534"}, {"Tarih": "2026-12-13", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Türkiye", "Kampanya": "jam_google_and_tr_ua_install_2612", "Harcama": "425", "Gosterim": "15605", "Tiklama": "496", "Yukleme": "152"}, {"Tarih": "2026-12-13", "Oyun": "JamFixer", "Platform": "iOS", "Ulke": "KSA", "Kampanya": "jam_google_ios_ksa_ua_install_2611", "Harcama": "309", "Gosterim": "1437", "Tiklama": "104", "Yukleme": "7"}, {"Tarih": "2026-12-13", "Oyun": "Orbit Dispatch", "Platform": "Android", "Ulke": "Filipinler", "Kampanya": "orbit_google_and_ph_ua_install_1212", "Harcama": "494", "Gosterim": "4882", "Tiklama": "294", "Yukleme": "31"}, {"Tarih": "2026-12-13", "Oyun": "Orbit Dispatch", "Platform": "Android", "Ulke": "Türkiye", "Kampanya": "orbit_google_and_tr_ua_install_1212", "Harcama": "1022", "Gosterim": "14185", "Tiklama": "901", "Yukleme": "50"}, {"Tarih": "2026-12-13", "Oyun": "Splashbeard", "Platform": "Android", "Ulke": "KSA+Mısır+BAE", "Kampanya": "splash_google_and_sa_eg_ae_ua_install_2612", "Harcama": "1026", "Gosterim": "37860", "Tiklama": "1440", "Yukleme": "229"}, {"Tarih": "2026-12-14", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Filipinler", "Kampanya": "aw_google_and_ph_ua_install_2611", "Harcama": "0", "Gosterim": "5", "Tiklama": "0", "Yukleme": "0"}, {"Tarih": "2026-12-14", "Oyun": "Golfmatik", "Platform": "Android", "Ulke": "KSA+BAE", "Kampanya": "golf_google_and_ksauae_ua_install", "Harcama": "1565", "Gosterim": "50874", "Tiklama": "1021", "Yukleme": "349"}, {"Tarih": "2026-12-14", "Oyun": "Golfmatik", "Platform": "iOS", "Ulke": "KSA+BAE", "Kampanya": "golf_google_ios_ksauae_ua_install", "Harcama": "13", "Gosterim": "128", "Tiklama": "2", "Yukleme": "0"}, {"Tarih": "2026-12-14", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Brezilya", "Kampanya": "jam_google_and_br_ua_install_2612", "Harcama": "401", "Gosterim": "11359", "Tiklama": "557", "Yukleme": "227"}, {"Tarih": "2026-12-14", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "KSA", "Kampanya": "jam_google_and_ksa_ua_install_2611", "Harcama": "1250", "Gosterim": "37954", "Tiklama": "1063", "Yukleme": "415"}, {"Tarih": "2026-12-14", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Meksika", "Kampanya": "jam_google_and_mx_ua_install_2612", "Harcama": "400", "Gosterim": "9301", "Tiklama": "399", "Yukleme": "167"}, {"Tarih": "2026-12-14", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Mısır", "Kampanya": "jam_google_and_eg_ua_install_2611", "Harcama": "806", "Gosterim": "59910", "Tiklama": "2000", "Yukleme": "608"}, {"Tarih": "2026-12-14", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Türkiye", "Kampanya": "jam_google_and_tr_ua_install_2612", "Harcama": "441", "Gosterim": "12377", "Tiklama": "409", "Yukleme": "159"}, {"Tarih": "2026-12-14", "Oyun": "JamFixer", "Platform": "iOS", "Ulke": "KSA", "Kampanya": "jam_google_ios_ksa_ua_install_2611", "Harcama": "314", "Gosterim": "1129", "Tiklama": "91", "Yukleme": "6"}, {"Tarih": "2026-12-14", "Oyun": "Orbit Dispatch", "Platform": "Android", "Ulke": "Filipinler", "Kampanya": "orbit_google_and_ph_ua_install_1212", "Harcama": "519", "Gosterim": "19598", "Tiklama": "325", "Yukleme": "44"}, {"Tarih": "2026-12-14", "Oyun": "Orbit Dispatch", "Platform": "Android", "Ulke": "Türkiye", "Kampanya": "orbit_google_and_tr_ua_install_1212", "Harcama": "548", "Gosterim": "15571", "Tiklama": "313", "Yukleme": "42"}, {"Tarih": "2026-12-14", "Oyun": "Splashbeard", "Platform": "Android", "Ulke": "KSA+Mısır+BAE", "Kampanya": "splash_google_and_sa_eg_ae_ua_install_2612", "Harcama": "1044", "Gosterim": "53249", "Tiklama": "1407", "Yukleme": "307"}, {"Tarih": "2026-12-15", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Filipinler", "Kampanya": "aw_google_and_ph_ua_install_2611", "Harcama": "2922", "Gosterim": "31469", "Tiklama": "1954", "Yukleme": "182"}, {"Tarih": "2026-12-15", "Oyun": "Golfmatik", "Platform": "Android", "Ulke": "KSA+BAE", "Kampanya": "golf_google_and_ksauae_ua_install", "Harcama": "1544", "Gosterim": "56165", "Tiklama": "1082", "Yukleme": "344"}, {"Tarih": "2026-12-15", "Oyun": "Golfmatik", "Platform": "iOS", "Ulke": "KSA+BAE", "Kampanya": "golf_google_ios_ksauae_ua_install", "Harcama": "3", "Gosterim": "23", "Tiklama": "0", "Yukleme": "0"}, {"Tarih": "2026-12-15", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Brezilya", "Kampanya": "jam_google_and_br_ua_install_2612", "Harcama": "490", "Gosterim": "14978", "Tiklama": "673", "Yukleme": "251"}, {"Tarih": "2026-12-15", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "KSA", "Kampanya": "jam_google_and_ksa_ua_install_2611", "Harcama": "1454", "Gosterim": "51304", "Tiklama": "1302", "Yukleme": "431"}, {"Tarih": "2026-12-15", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Meksika", "Kampanya": "jam_google_and_mx_ua_install_2612", "Harcama": "492", "Gosterim": "11609", "Tiklama": "456", "Yukleme": "223"}, {"Tarih": "2026-12-15", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Mısır", "Kampanya": "jam_google_and_eg_ua_install_2611", "Harcama": "971", "Gosterim": "81781", "Tiklama": "2431", "Yukleme": "680"}, {"Tarih": "2026-12-15", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Türkiye", "Kampanya": "jam_google_and_tr_ua_install_2612", "Harcama": "493", "Gosterim": "18606", "Tiklama": "594", "Yukleme": "204"}, {"Tarih": "2026-12-15", "Oyun": "JamFixer", "Platform": "iOS", "Ulke": "KSA", "Kampanya": "jam_google_ios_ksa_ua_install_2611", "Harcama": "52", "Gosterim": "288", "Tiklama": "21", "Yukleme": "1"}, {"Tarih": "2026-12-15", "Oyun": "Orbit Dispatch", "Platform": "Android", "Ulke": "Filipinler", "Kampanya": "orbit_google_and_ph_ua_install_1212", "Harcama": "525", "Gosterim": "21387", "Tiklama": "558", "Yukleme": "41"}, {"Tarih": "2026-12-15", "Oyun": "Orbit Dispatch", "Platform": "Android", "Ulke": "Türkiye", "Kampanya": "orbit_google_and_tr_ua_install_1212", "Harcama": "524", "Gosterim": "10858", "Tiklama": "354", "Yukleme": "40"}, {"Tarih": "2026-12-15", "Oyun": "Splashbeard", "Platform": "Android", "Ulke": "KSA+Mısır+BAE", "Kampanya": "splash_google_and_sa_eg_ae_ua_install_2612", "Harcama": "1056", "Gosterim": "46382", "Tiklama": "1476", "Yukleme": "317"}, {"Tarih": "2026-12-16", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Filipinler", "Kampanya": "aw_google_and_ph_ua_install_2611", "Harcama": "1626", "Gosterim": "26246", "Tiklama": "1413", "Yukleme": "107"}, {"Tarih": "2026-12-16", "Oyun": "Golfmatik", "Platform": "Android", "Ulke": "KSA+BAE", "Kampanya": "golf_google_and_ksauae_ua_install", "Harcama": "1540", "Gosterim": "55542", "Tiklama": "1042", "Yukleme": "343"}, {"Tarih": "2026-12-16", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Brezilya", "Kampanya": "jam_google_and_br_ua_install_2612", "Harcama": "532", "Gosterim": "17420", "Tiklama": "751", "Yukleme": "305"}, {"Tarih": "2026-12-16", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "KSA", "Kampanya": "jam_google_and_ksa_ua_install_2611", "Harcama": "1515", "Gosterim": "51512", "Tiklama": "1282", "Yukleme": "455"}, {"Tarih": "2026-12-16", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Meksika", "Kampanya": "jam_google_and_mx_ua_install_2612", "Harcama": "527", "Gosterim": "13816", "Tiklama": "483", "Yukleme": "211"}, {"Tarih": "2026-12-16", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Mısır", "Kampanya": "jam_google_and_eg_ua_install_2611", "Harcama": "1019", "Gosterim": "85630", "Tiklama": "2606", "Yukleme": "747"}, {"Tarih": "2026-12-16", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Türkiye", "Kampanya": "jam_google_and_tr_ua_install_2612", "Harcama": "525", "Gosterim": "20048", "Tiklama": "606", "Yukleme": "225"}, {"Tarih": "2026-12-16", "Oyun": "Orbit Dispatch", "Platform": "Android", "Ulke": "Filipinler", "Kampanya": "orbit_google_and_ph_ua_install_1212", "Harcama": "102", "Gosterim": "2454", "Tiklama": "93", "Yukleme": "9"}, {"Tarih": "2026-12-16", "Oyun": "Orbit Dispatch", "Platform": "Android", "Ulke": "Türkiye", "Kampanya": "orbit_google_and_tr_ua_install_1212", "Harcama": "516", "Gosterim": "6020", "Tiklama": "355", "Yukleme": "58"}, {"Tarih": "2026-12-16", "Oyun": "Splashbeard", "Platform": "Android", "Ulke": "KSA+Mısır+BAE", "Kampanya": "splash_google_and_sa_eg_ae_ua_install_2612", "Harcama": "220", "Gosterim": "11459", "Tiklama": "228", "Yukleme": "71"}, {"Tarih": "2026-12-17", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Filipinler", "Kampanya": "aw_google_and_ph_ua_install_2611", "Harcama": "450", "Gosterim": "9984", "Tiklama": "470", "Yukleme": "19"}, {"Tarih": "2026-12-17", "Oyun": "Golfmatik", "Platform": "Android", "Ulke": "KSA+BAE", "Kampanya": "golf_google_and_ksauae_ua_install", "Harcama": "238", "Gosterim": "7167", "Tiklama": "138", "Yukleme": "56"}, {"Tarih": "2026-12-17", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Brezilya", "Kampanya": "jam_google_and_br_ua_install_2612", "Harcama": "420", "Gosterim": "15268", "Tiklama": "564", "Yukleme": "233"}, {"Tarih": "2026-12-17", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "KSA", "Kampanya": "jam_google_and_ksa_ua_install_2611", "Harcama": "217", "Gosterim": "6284", "Tiklama": "158", "Yukleme": "53"}, {"Tarih": "2026-12-17", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Meksika", "Kampanya": "jam_google_and_mx_ua_install_2612", "Harcama": "454", "Gosterim": "10290", "Tiklama": "371", "Yukleme": "167"}, {"Tarih": "2026-12-17", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Mısır", "Kampanya": "jam_google_and_eg_ua_install_2611", "Harcama": "254", "Gosterim": "23305", "Tiklama": "659", "Yukleme": "162"}, {"Tarih": "2026-12-17", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Türkiye", "Kampanya": "jam_google_and_tr_ua_install_2612", "Harcama": "51", "Gosterim": "1953", "Tiklama": "58", "Yukleme": "18"}, {"Tarih": "2026-12-17", "Oyun": "Orbit Dispatch", "Platform": "Android", "Ulke": "Filipinler", "Kampanya": "orbit_google_and_ph_ua_install_1212", "Harcama": "408", "Gosterim": "8622", "Tiklama": "510", "Yukleme": "34"}, {"Tarih": "2026-12-17", "Oyun": "Orbit Dispatch", "Platform": "Android", "Ulke": "Türkiye", "Kampanya": "orbit_google_and_tr_ua_install_1212", "Harcama": "6", "Gosterim": "211", "Tiklama": "4", "Yukleme": "3"}, {"Tarih": "2026-12-17", "Oyun": "Splashbeard", "Platform": "Android", "Ulke": "KSA+Mısır+BAE", "Kampanya": "splash_google_and_sa_eg_ae_ua_install_2612", "Harcama": "174", "Gosterim": "10879", "Tiklama": "154", "Yukleme": "35"}], "kampanya": [{"Kampanya": "jam_google_and_eg_ua_install_2611", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Mısır", "Durum": "Açık", "Gunluk_butce": "960", "Hedef_CPI": "4"}, {"Kampanya": "jam_google_and_ksa_ua_install_2611", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "KSA", "Durum": "Açık", "Gunluk_butce": "1440", "Hedef_CPI": "4"}, {"Kampanya": "jam_google_and_br_ua_install_2612", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Brezilya", "Durum": "Açık", "Gunluk_butce": "480", "Hedef_CPI": "4"}, {"Kampanya": "jam_google_and_mx_ua_install_2612", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Meksika", "Durum": "Açık", "Gunluk_butce": "480", "Hedef_CPI": "4"}, {"Kampanya": "jam_google_and_tr_ua_install_2612", "Oyun": "JamFixer", "Platform": "Android", "Ulke": "Türkiye", "Durum": "Açık", "Gunluk_butce": "480", "Hedef_CPI": "4"}, {"Kampanya": "jam_google_ios_ksa_ua_install_2611", "Oyun": "JamFixer", "Platform": "iOS", "Ulke": "KSA", "Durum": "Durduruldu", "Gunluk_butce": "0", "Hedef_CPI": "30"}, {"Kampanya": "jam_google_ios_eg_ua_install_2611", "Oyun": "JamFixer", "Platform": "iOS", "Ulke": "Mısır", "Durum": "Durduruldu", "Gunluk_butce": "0", "Hedef_CPI": "30"}, {"Kampanya": "golf_google_and_ksauae_ua_install", "Oyun": "Golfmatik", "Platform": "Android", "Ulke": "KSA+BAE", "Durum": "Açık", "Gunluk_butce": "1500", "Hedef_CPI": "4"}, {"Kampanya": "golf_google_ios_ksauae_ua_install", "Oyun": "Golfmatik", "Platform": "iOS", "Ulke": "KSA+BAE", "Durum": "Durduruldu", "Gunluk_butce": "0", "Hedef_CPI": "30"}, {"Kampanya": "splash_google_and_sa_eg_ae_ua_install_2612", "Oyun": "Splashbeard", "Platform": "Android", "Ulke": "KSA+Mısır+BAE", "Durum": "Açık", "Gunluk_butce": "1000", "Hedef_CPI": "15"}, {"Kampanya": "aw_google_and_ph_ua_install_2611", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Filipinler", "Durum": "Açık", "Gunluk_butce": "1430", "Hedef_CPI": "10"}, {"Kampanya": "aw_google_and_tr_ua_install_2611", "Oyun": "Arrow Warden", "Platform": "Android", "Ulke": "Türkiye", "Durum": "Durduruldu", "Gunluk_butce": "0", "Hedef_CPI": "10"}, {"Kampanya": "orbit_google_and_tr_ua_install_1212", "Oyun": "Orbit Dispatch", "Platform": "Android", "Ulke": "Türkiye", "Durum": "Açık", "Gunluk_butce": "500", "Hedef_CPI": "10"}, {"Kampanya": "orbit_google_and_ph_ua_install_1212", "Oyun": "Orbit Dispatch", "Platform": "Android", "Ulke": "Filipinler", "Durum": "Açık", "Gunluk_butce": "500", "Hedef_CPI": "10"}], "yol": [{"Tarih": "2026-11-14", "Alan": "Oyunlar", "Adim": "JamFixer Android Mısır + KSA kampanyaları açıldı", "Durum": "Tamam", "Kim": "Biz"}, {"Tarih": "2026-11-15", "Alan": "Oyunlar", "Adim": "Golfmatik Android + iOS ve JamFixer iOS açıldı", "Durum": "Tamam", "Kim": "Biz"}, {"Tarih": "2026-11-17", "Alan": "Oyunlar", "Adim": "Arrow Warden Filipinler + Türkiye açıldı", "Durum": "Tamam", "Kim": "Biz"}, {"Tarih": "2026-11-30", "Alan": "Oyunlar", "Adim": "Güncelleme beklemesi: reklamlar 30 Kas-8 Ara kapalı", "Durum": "Tamam", "Kim": "Biz"}, {"Tarih": "2026-12-08", "Alan": "Oyunlar", "Adim": "Splashbeard KSA+Mısır+BAE açıldı (1.000 TL/gün)", "Durum": "Tamam", "Kim": "Biz"}, {"Tarih": "2026-12-09", "Alan": "Oyunlar", "Adim": "JamFixer + Golfmatik Android yeniden açıldı", "Durum": "Tamam", "Kim": "Biz"}, {"Tarih": "2026-12-10", "Alan": "Oyunlar", "Adim": "JamFixer Brezilya, Meksika, Türkiye testleri (400 TL/gün)", "Durum": "Tamam", "Kim": "Biz"}, {"Tarih": "2026-12-13", "Alan": "Oyunlar", "Adim": "Orbit Dispatch Türkiye + Filipinler açıldı (500 + 500 TL/gün)", "Durum": "Tamam", "Kim": "Erman"}, {"Tarih": "2026-12-14", "Alan": "Oyunlar", "Adim": "Arrow Warden yalnız Filipinler ile yeniden açıldı, Türkiye kapalı", "Durum": "Tamam", "Kim": "Biz"}, {"Tarih": "2026-12-15", "Alan": "Oyunlar", "Adim": "JamFixer Android 5 ülke %20 artış, iOS kampanyaları durduruldu (8.770 TL/gün)", "Durum": "Tamam", "Kim": "Biz"}, {"Tarih": "2026-12-16", "Alan": "Ölçüm", "Adim": "Tenjin'e Google Ads (3 hesap) ve Apple Ads bağlandı", "Durum": "Tamam", "Kim": "Biz + Erman"}, {"Tarih": "2026-12-17", "Alan": "Ölçüm", "Adim": "JamFixer iOS SKAN onaylandı, dönüşüm değeri tablosu hazır, Buska teyidi bekleniyor", "Durum": "Bekliyor", "Kim": "Buska"}, {"Tarih": "2026-12-18", "Alan": "Oyunlar", "Adim": "JamFixer Brezilya/Meksika/Türkiye yerel dil metinleri (PT, ES, TR)", "Durum": "Sırada", "Kim": "Biz"}, {"Tarih": "2026-12-18", "Alan": "Kreatif", "Adim": "Kenan'ın sinematik videoları JamFixer + Golfmatik Android'de 1 hafta yan yana test", "Durum": "Sırada", "Kim": "Biz"}, {"Tarih": "2026-12-19", "Alan": "Oyunlar", "Adim": "2. bütçe adımı: Golfmatik, Splashbeard, Orbit (hedef CPI altındakiler)", "Durum": "Sırada", "Kim": "Biz"}, {"Tarih": "2026-12-20", "Alan": "Hypizo", "Adim": "Kapalıçarşı yüz yüze toplantı (Sercan da katılıyor)", "Durum": "Sırada", "Kim": "Biz + Erman"}, {"Tarih": "2026-12-21", "Alan": "Hypizo", "Adim": "Rahman Bey'in hareketlendirme isteği: önce yayıncı tarafı, ödeme politikası", "Durum": "Sırada", "Kim": "Buska"}, {"Tarih": "2026-12-22", "Alan": "iOS", "Adim": "Apple Ads ile iOS (BAE + KSA), hesaplar hazır, kampanya yok", "Durum": "Bekliyor", "Kim": "Erman"}, {"Tarih": "2026-12-28", "Alan": "Hypizo", "Adim": "Yayıncı reklamları (Meta + TikTok), ölçüm ve kazanç çekimi açılırsa", "Durum": "Bekliyor", "Kim": "Biz"}, {"Tarih": "2027-01-01", "Alan": "Risk", "Adim": "Google reklamveren doğrulaması son gün (448 hesabı; Splashbeard 11 Oca)", "Durum": "Risk", "Kim": "Buska"}, {"Tarih": "2027-01-05", "Alan": "Hypizo", "Adim": "Kullanıcı (izleyici) reklamları, öneri Ocak ilk hafta", "Durum": "Bekliyor", "Kim": "Biz"}], "isler": [{"Kim": "Biz", "Is": "JamFixer BR/MX/TR yerel dil reklam grupları", "Durum": "Sırada", "Not": "Bütçe adımı oturduktan sonra, 18 Ara"}, {"Kim": "Biz", "Is": "Sinematik kreatif A/B testi (JamFixer + Golfmatik Android)", "Durum": "Sırada", "Not": "1 hafta, yükleme başı maliyet ve indirme oranına göre karar"}, {"Kim": "Biz", "Is": "JamFixer iOS SKAN dönüşüm değeri tablosunu Tenjin'e yüklemek", "Durum": "Bekliyor", "Not": "Olaylar Tenjin SDK'ya gidiyor mu, LevelPlay geliri bağlı mı: Buska cevabı"}, {"Kim": "Biz", "Is": "Hypizo yayıncı ödeme politikası önerisi", "Durum": "Hazır", "Not": "Erman'ın notu (kademeli ödeme, aklama karşıtı paket), bu akşam konuşulacak"}, {"Kim": "Erman", "Is": "Arrow Warden EN videolarını Filipinler kampanyasına eklemek", "Durum": "Tamam", "Not": "16 Ara yayına aldı"}, {"Kim": "Erman", "Is": "Apple Ads iOS kurulumu (BAE + KSA)", "Durum": "Bekliyor", "Not": "Hesap ve Tenjin bağlantısı hazır, bütçe kararı lazım"}, {"Kim": "Erman", "Is": "Looker raporu, iOS ve Android ayrı", "Durum": "Tamam", "Not": "16 Ara"}, {"Kim": "Buska", "Is": "Arrow Warden 20-30 sn oynanış kaydı", "Durum": "Bekliyor", "Not": "14 Ara istendi, gelmedi"}, {"Kim": "Buska", "Is": "Play Console mağaza sayfası düzenleme yetkisi (Arrow görsel testi)", "Durum": "Bekliyor", "Not": "Ali 'ayarlayalım' dedi"}, {"Kim": "Buska", "Is": "Google reklamveren doğrulaması", "Durum": "Bekliyor", "Not": "DUNS şart değil, vergi levhası yeterli; son gün 1 Oca"}, {"Kim": "Buska", "Is": "Oyunların gelir verisi (AdMob, LevelPlay, Play/App Store)", "Durum": "Yok", "Not": "Gelire dönüş sorusunu ancak bununla cevaplarız"}, {"Kim": "Buska", "Is": "Hypizo: Meta + Apple Ads ölçümü, kazanç çekimi, canlı yayıncı", "Durum": "Bekliyor", "Not": "Üçü lansmanın ön şartı"}, {"Kim": "Buska", "Is": "Disk Futbolu reklam sırası, Kıraathane Play devri", "Durum": "Bekliyor", "Not": "Rahman Bey'in kararı"}]};</script>
+<script>// Claude panel runtime'ının (dash.*) bu sayfanın kullandığı kadarı.
+(function () {
+  const raw = window.__DATA__, calcs = {}, draws = {}, subs = [], cache = {};
+  const def = {};
+  let params = Object.fromEntries(new URLSearchParams(location.search));
+  const run = () => {
+    for (const k in calcs) {
+      try { cache[k] = {status: 'ok', data: calcs[k].fn(...calcs[k].inputs.map((i) => raw[i]))}; }
+      catch (e) { console.error(k, e); cache[k] = {status: 'error', data: null}; }
+    }
+    for (const id in draws) drawId(id);
+    subs.forEach((f) => f());
+  };
+  const drawId = (id) => document.querySelectorAll('[data-draw="' + id + '"]').forEach((el) => { try { draws[id](el); } catch (e) { console.error(id, e); } });
+  window.dash = {
+    colors: ['#2a78d6', '#d0692c', '#3f9b6b', '#9a5cc6', '#c9a227', '#5b8f9e'],
+    calc: (name, o) => { calcs[name] = o; },
+    draw: (id, fn) => { if (fn) draws[id] = fn; else drawId(id); },
+    data: (id) => cache[id] || (raw[id] ? {status: 'ok', data: raw[id]} : {status: 'loading', data: null}),
+    params: () => Object.assign({}, def, params),
+    setParams: (p) => {
+      params = Object.assign({}, params, p);
+      const q = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== ''));
+      history.replaceState(null, '', '?' + q + location.hash);
+      run();
+    },
+    onData: (f) => subs.push(f),
+    setLink: (h) => history.replaceState(null, '', location.search + '#' + h)
+  };
+  window.__dashStart = run;
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => drawId('gunluk'), 150); });
+})();
+</script>
+</head><body>
+<style>
+.bk{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:grid;gap:var(--cds-gap-lg)}
+.bk h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(26px,4vw,40px);line-height:1.08;margin:0}
+.bk h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-sm)}
+.bk h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-lg) 0 var(--cds-gap-xs)}
+.bk p{margin:0}
+.bk-lead{font-size:17px;max-width:62ch;margin-top:var(--cds-gap-sm)!important}
+.bk-muted{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.bk-tabs{display:flex;gap:4px;border-bottom:1px solid var(--color-border-line);overflow-x:auto}
+.bk-tab{flex:none;min-height:44px;padding:0 16px;border:0;background:none;color:var(--color-fg-muted);font:inherit;cursor:pointer;border-bottom:2px solid transparent}
+.bk-tab[aria-selected=true]{color:var(--color-fg);border-bottom-color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.bk-tab:focus-visible,.bk-chip:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.bk-sec{display:grid;gap:var(--cds-gap-lg)}
+.bk-filters{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);align-items:end}
+.bk-filters label{display:grid;gap:4px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.bk-filters input{font:inherit;font-size:16px;min-height:40px;padding:0 8px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg);color:var(--color-fg)}
+.bk-chips{display:flex;flex-wrap:wrap;gap:6px}
+.bk-chip{min-height:40px;padding:0 12px;border:1px solid var(--color-border-line);border-radius:999px;background:var(--color-panel);color:var(--color-fg);font:inherit;font-size:14px;cursor:pointer}
+.bk-chip[aria-pressed=true]{background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg)}
+.bk-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:var(--cds-gap-md)}
+.bk-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.bk-kpi .bk-big{font-family:var(--font-anthropic-serif);font-size:clamp(28px,3.4vw,38px);line-height:1.1;font-variant-numeric:tabular-nums;margin:6px 0 4px}
+.bk-up{color:var(--color-ok)}.bk-down{color:var(--color-bad)}
+.bk-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--cds-gap-md)}
+.bk-chart{position:relative;min-height:300px}
+.bk-chart svg{display:block;width:100%}
+.bk-chart text{fill:var(--cds-text-secondary);font-size:12px}
+.bk-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:8px 10px;font-size:13px;line-height:1.45;min-width:150px;z-index:2}
+.bk-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin-bottom:8px}
+.bk-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.bk-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--cds-gap-sm);align-items:start}
+.bk-pay{display:grid;gap:12px;min-height:220px}
+.bk-payrow{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:4px 10px;align-items:center;font-size:13px}
+.bk-bar{height:12px;border-radius:3px;min-width:2px}
+.bk-bars{display:grid;gap:3px}
+.bk-scroll{overflow-x:auto}
+.bk table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.bk th{text-align:left;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);padding:6px 8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.bk td{padding:7px 8px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.bk td.n,.bk th.n{text-align:right}
+.bk-tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;white-space:nowrap;border:1px solid var(--color-border-line)}
+.bk-tag.ok{color:var(--color-ok);border-color:currentColor}.bk-tag.bad{color:var(--color-bad);border-color:currentColor}.bk-tag.warn{color:var(--color-warn);border-color:currentColor}
+.bk tr.gecmis td{color:var(--color-fg-muted)}
+.bk-note{border-left:3px solid var(--color-warn);padding:var(--cds-pad-md) var(--cds-pad-lg);background:var(--color-panel);border-radius:var(--cds-radius)}
+.bk-read{max-width:72ch;display:grid;gap:var(--cds-gap-sm);font-size:16px;line-height:1.6}
+.bk-read ul,.bk-read ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.bk-read h2{margin-top:var(--cds-gap-lg)}
+.bk-read details{border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md) var(--cds-pad-lg)}
+.bk-read summary{cursor:pointer;font-weight:var(--cds-font-weight-medium)}
+.bk-num{font-variant-numeric:tabular-nums;font-weight:var(--cds-font-weight-medium)}
+@media(max-width:600px){.bk table{font-size:13px}.bk-stack thead{display:none}.bk-stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--color-border-line)}.bk-stack td{border:0;padding:2px 0}}
+@media print{.bk-tabs,.bk-filters{display:none}}
+</style>
+
+<div class="bk">
+  <header>
+    <h1 id="baslik">Buska oyunları: reklam paneli</h1>
+    <p class="bk-lead" id="ozet">Seçili dönemde <b class="bk-num dash-skeleton" data-draw="c-harcama" data-source="donem" data-field="Harcama" data-where="Kapsam=Seçili">—</b> TL harcamayla <b class="bk-num dash-skeleton" data-draw="c-yukleme" data-source="donem" data-field="Yukleme" data-where="Kapsam=Seçili">—</b> yükleme geldi, yükleme başı <b class="bk-num dash-skeleton" data-draw="c-cpi" data-source="donem" data-field="CPI" data-where="Kapsam=Seçili">—</b> TL. En ucuz yükleme <b class="dash-skeleton" data-draw="c-lider" data-source="oyunlar">—</b>.</p>
+  </header>
+
+  <nav class="bk-tabs" role="tablist" aria-label="Bölümler">
+    <button class="bk-tab" role="tab" data-tab="performans" aria-selected="true">Performans</button>
+    <button class="bk-tab" role="tab" data-tab="planlar" aria-selected="false">Planlar ve işler</button>
+    <button class="bk-tab" role="tab" data-tab="notlar" aria-selected="false">Toplantı notları</button>
+  </nav>
+
+  <section id="performans" class="bk-sec" role="tabpanel">
+    <div class="bk-filters" id="filtreler">
+      <label>Oyun
+        <select class="dash-select" id="f-oyun" aria-label="Oyun">
+          <option value="">Tüm oyunlar</option>
+          <option>JamFixer</option><option>Golfmatik</option><option>Splashbeard</option><option>Arrow Warden</option><option>Orbit Dispatch</option>
+        </select>
+      </label>
+      <label>Platform
+        <select class="dash-select" id="f-platform" aria-label="Platform">
+          <option value="">Android + iOS</option><option>Android</option><option>iOS</option>
+        </select>
+      </label>
+      <label>Başlangıç<input type="date" id="f-bas" min="2026-11-14" max="2026-12-17"></label>
+      <label>Bitiş<input type="date" id="f-bit" min="2026-11-14" max="2026-12-17"></label>
+      <div class="bk-chips" role="group" aria-label="Hazır dönemler">
+        <button class="bk-chip" data-bas="2026-12-10" data-bit="2026-12-16">Son 7 tam gün</button>
+        <button class="bk-chip" data-bas="2026-12-01" data-bit="2026-12-17">Aralık</button>
+        <button class="bk-chip" data-bas="2026-11-14" data-bit="2026-11-30">Kasım</button>
+        <button class="bk-chip" data-bas="2026-11-14" data-bit="2026-12-17">Tümü</button>
+      </div>
+    </div>
+
+    <div class="bk-kpis">
+      <div class="bk-card bk-kpi" id="kpi-harcama" data-embeddable>
+        <div class="bk-muted">Harcama (TL)</div>
+        <div class="bk-big dash-skeleton" data-draw="k-harcama" data-source="donem" data-field="Harcama" data-where="Kapsam=Seçili">—</div>
+        <div class="bk-muted"><span data-draw="d-harcama" data-source="donem" data-field="d_Harcama" data-where="Kapsam=Seçili">—</span> (önceki eşit döneme göre)</div>
+      </div>
+      <div class="bk-card bk-kpi" id="kpi-yukleme" data-embeddable>
+        <div class="bk-muted">Yükleme</div>
+        <div class="bk-big dash-skeleton" data-draw="k-yukleme" data-source="donem" data-field="Yukleme" data-where="Kapsam=Seçili">—</div>
+        <div class="bk-muted"><span data-draw="d-yukleme" data-source="donem" data-field="d_Yukleme" data-where="Kapsam=Seçili">—</span> (önceki eşit döneme göre)</div>
+      </div>
+      <div class="bk-card bk-kpi" id="kpi-cpi" data-embeddable>
+        <div class="bk-muted">Yükleme başı maliyet (TL)</div>
+        <div class="bk-big dash-skeleton" data-draw="k-cpi" data-source="donem" data-field="CPI" data-where="Kapsam=Seçili">—</div>
+        <div class="bk-muted"><span data-draw="d-cpi" data-source="donem" data-field="d_CPI" data-where="Kapsam=Seçili">—</span> (önceki eşit döneme göre)</div>
+      </div>
+      <div class="bk-card bk-kpi" id="kpi-oran" data-embeddable>
+        <div class="bk-muted">Tıklayanın indirme oranı (%)</div>
+        <div class="bk-big dash-skeleton" data-draw="k-oran" data-source="donem" data-field="Oran" data-where="Kapsam=Seçili">—</div>
+        <div class="bk-muted"><span data-draw="d-oran" data-source="donem" data-field="d_Oran" data-where="Kapsam=Seçili">—</span> (önceki eşit döneme göre)</div>
+      </div>
+    </div>
+    <p class="bk-muted" id="donem-not">Dönem: <span data-draw="k-donem">—</span>. Reklamlar 30 Kasım ile 8 Aralık arasında güncelleme beklemesi nedeniyle kapalıydı; önceki dönem yarıdan az harcadıysa karşılaştırma gösterilmez. 17 Aralık yarım gündür.</p>
+
+    <div class="bk-card" id="kart-gunluk" data-embeddable>
+      <div class="bk-head">
+        <div><h2>Günlük gidiş, oyun oyun</h2><p class="bk-muted">Noktanın üstüne gelince değer görünür. Boşluklar reklamın kapalı olduğu günler.</p></div>
+        <label class="bk-muted">Gösterilen
+          <select class="dash-select" id="f-metrik" aria-label="Gösterilen ölçü">
+            <option value="Yukleme">Yükleme</option><option value="Harcama">Harcama (TL)</option><option value="CPI">Yükleme başı maliyet (TL)</option>
+          </select>
+        </label>
+      </div>
+      <div class="bk-chart dash-skeleton" id="grafik-gunluk" data-draw="gunluk" data-source="gunluk"></div>
+    </div>
+
+    <div class="bk-grid2">
+      <div class="bk-card" id="kart-pay" data-embeddable>
+        <h2>Bütçe nereye gidiyor, yükleme nereden geliyor</h2>
+        <p class="bk-muted">Üst çubuk: bugünkü günlük bütçenin payı. Alt çubuk: seçili dönemde gelen yüklemelerin payı. Oyun filtresi burada uygulanmaz.</p>
+        <div class="bk-pay dash-skeleton" data-draw="pay" data-source="oyunlar"></div>
+      </div>
+      <div class="bk-card bk-note" id="kart-gelir">
+        <h2>Gelir tarafı görünmüyor</h2>
+        <p>Bu panel yalnız reklam tarafını gösterir: harcama, yükleme, maliyet. Oyun içi reklam geliri (AdMob, LevelPlay) ve satın almalar (Google Play, App Store) bizde açık değil. "Gelire dönmüyor" sorusunu cevaplamak için oyun bazında haftalık gelir ya da salt okuma erişimi gerekiyor; o gelince her oyun için harcanan 1 TL'nin kaç TL döndürdüğünü bu panele ekleriz.</p>
+        <p class="bk-muted" style="margin-top:8px">Günlük toplam bütçe şu an <b class="bk-num" data-draw="n-butce" data-source="butce">—</b> TL. Hedef: Android'de JamFixer ve Golfmatik 4 TL, Arrow Warden ve Orbit 10 TL, Splashbeard 15 TL altı; iOS 30 TL altı.</p>
+      </div>
+    </div>
+
+    <div class="bk-card" id="kart-tablo" data-embeddable>
+      <h2>Oyun, platform ve ülke kırılımı</h2>
+      <p class="bk-muted">Seçili dönem ve filtrelere göre. Durum, yükleme başı maliyetin hedefle karşılaştırması.</p>
+      <div class="bk-scroll">
+        <table class="bk-stack" data-source="tablo" data-row-key="Oyun,Platform,Ulke">
+          <thead><tr><th data-field="Oyun">Oyun</th><th data-field="Platform">Platform</th><th data-field="Ulke">Ülke</th><th class="n" data-field="Harcama">Harcama (TL)</th><th class="n" data-field="Yukleme">Yükleme</th><th class="n" data-field="CPI">Yükleme başı</th><th class="n" data-field="Hedef">Hedef</th><th class="n" data-field="Butce">Günlük bütçe</th><th data-field="Durum">Durum</th></tr></thead>
+          <tbody data-draw="tablo"></tbody>
+        </table>
+      </div>
+    </div>
+    <p class="bk-muted" id="kaynak">Kaynak: Google Ads (Buska Yazılım 448, Splashbeard, Orbit hesapları), "Buska Reklam Raporu (dinamik)" sayfasının 17 Aralık sabah güncellemesi. Bütçeler ve hedefler aynı sayfanın Kampanyalar ve Girdiler sekmelerinden.</p>
+  </section>
+
+  <section id="planlar" class="bk-sec" role="tabpanel" hidden>
+    <div class="bk-card" id="kart-yol" data-embeddable>
+      <h2>Yol haritası</h2>
+      <p class="bk-muted">Yapılanlar soluk, sıradakiler koyu. Hypizo adımları Buska'nın üç ön şartına bağlı: canlı yayıncı, kazanç çekimi, ölçüm.</p>
+      <div class="bk-scroll">
+        <table class="bk-stack" data-source="yol" data-row-key="Adim">
+          <thead><tr><th data-field="Tarih">Tarih</th><th data-field="Alan">Alan</th><th data-field="Adim">Adım</th><th data-field="Kim">Kim</th><th data-field="Durum">Durum</th></tr></thead>
+          <tbody data-draw="yol"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="bk-card" id="kart-isler" data-embeddable>
+      <h2>Kim ne bekliyor</h2>
+      <div class="bk-scroll">
+        <table class="bk-stack" data-source="isler" data-row-key="Is">
+          <thead><tr><th data-field="Kim">Kimde</th><th data-field="Is">İş</th><th data-field="Durum">Durum</th><th data-field="Not">Not</th></tr></thead>
+          <tbody data-draw="isler"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="bk-card" id="kart-butce-plan">
+      <h2>Bütçe kuralları (9 Aralık toplantısı)</h2>
+      <ul class="bk-read" style="padding-left:1.2em">
+        <li>Her bütçe artışından önce gruba yazılır. Artış 3-4 günde bir, %20.</li>
+        <li>Android'de yükleme başı hedef 4 TL altı, iOS'ta 30 TL altı. iOS bunun üstünde kalırsa durdurulur, Apple Ads beklenir.</li>
+        <li>Reklam sırası: JamFixer, Golfmatik, Arrow Warden, Kıraathane. Disk Futbolu sırası Rahman Bey'in kararı.</li>
+        <li>AB, İngiltere, İrlanda ve İzlanda temsilcilik gelene kadar kapalı.</li>
+        <li>Yerel dil metinleri (PT, ES, TR) 2-3 günlük veriden sonra en iyi ülkeye eklenir.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="notlar" class="bk-sec" role="tabpanel" hidden>
+    <div class="bk-read" data-read lang="tr">
+      <p class="bk-muted">17 Aralık 18.00, online. Rahman Bey bugün öğlen Erman'ı aradı ve iki konu istedi: Hypizo'da yayıncı ödeme politikası ve oyunlarda "1-2 oyuna yoğunlaşalım, gelire dönmüyor". Notlar bu ikisiyle başlıyor.</p>
+
+      <h2>1. Oyunlar: hangisine yoğunlaşalım</h2>
+      <p>Son 7 tam günde (10-16 Aralık) Android'de yükleme başı maliyet: JamFixer <span class="bk-num" data-draw="n7" data-oyun="JamFixer" data-platform="Android" data-source="oyun7" data-field="CPI" data-where="Oyun=JamFixer&amp;Platform=Android">—</span> TL, Golfmatik <span class="bk-num" data-draw="n7" data-oyun="Golfmatik" data-platform="Android" data-source="oyun7" data-field="CPI" data-where="Oyun=Golfmatik&amp;Platform=Android">—</span> TL, Splashbeard <span class="bk-num" data-draw="n7" data-oyun="Splashbeard" data-platform="Android" data-source="oyun7" data-field="CPI" data-where="Oyun=Splashbeard&amp;Platform=Android">—</span> TL, Orbit <span class="bk-num" data-draw="n7" data-oyun="Orbit Dispatch" data-platform="Android" data-source="oyun7" data-field="CPI" data-where="Oyun=Orbit Dispatch&amp;Platform=Android">—</span> TL, Arrow Warden <span class="bk-num" data-draw="n7" data-oyun="Arrow Warden" data-platform="Android" data-source="oyun7" data-field="CPI" data-where="Oyun=Arrow Warden&amp;Platform=Android">—</span> TL.</p>
+      <ul>
+        <li><b>Önerimiz:</b> JamFixer ana oyun, Golfmatik ikinci (hedefin biraz üstünde ama online mod ve satılık ürün planı onda; sinematik videolarla maliyeti düşürmeyi deneriz). İkisi bütçenin büyük kısmını alsın.</li>
+        <li>Splashbeard ucuz geliyor, mevcut bütçede kalsın, yeni kesimlerle izleyelim.</li>
+        <li>Arrow Warden ve Orbit hedefin (10 TL) üstünde. Yeni oynanış kaydı ve mağaza görsel testi gelene kadar durdurup bütçeyi JamFixer ve Golfmatik'e kaydırmayı öneriyoruz.</li>
+        <li>"Gelire dönmüyor" için: biz yükleme maliyetini görüyoruz, geliri görmüyoruz. AdMob, LevelPlay ve mağaza gelirini oyun bazında haftalık paylaşsınlar ya da salt okuma erişimi versinler; Tenjin'e LevelPlay geliri bağlanırsa harcanan 1 TL'nin kaç TL döndüğünü oyun oyun gösteririz. Karar o veriyle sağlam olur.</li>
+        <li>Oyun içi reklamın çalıştığından emin olmak lazım: Orbit'te reklam hiç çıkmıyordu (3 Aralık, Rahman Bey teyit etti), JamFixer'da ödüllü reklam kapanmıyordu (Kasım testi). Gelir düşükse ilk bakılacak yer burası.</li>
+      </ul>
+
+      <h2>2. Hypizo: yayıncıya nasıl ve ne zaman ödeyelim</h2>
+      <p>Rahman Bey: Bigo kota koyup ayda bir ödüyor, bazı Türk ödeme kuruluşları reddetmiş. Erman bugün bunun için kısa bir not hazırladı, özeti:</p>
+      <ul>
+        <li><b>Neden reddediliyor:</b> canlı yayın ve sanal hediye bu yıl Türkiye'de yüksek riskli sektör oldu. BTK 14 Şubat 2026'da Bigo dahil 9 uygulamayı kapattı, MASAK hediye ve bağış adı altında 1,5 milyar TL aklama tespit etti. Kuruluşlar "ne kadar hızlı ödüyorsunuz" değil, "aklamayı nasıl engelliyorsunuz" diye soruyor.</li>
+        <li><b>Bigo:</b> ayda 30 saat, 15 gün ve hediye kotası; tutmazsa ödeme yarıya iniyor, ödeme ertesi ayın 5-10'u, platform payı yüzde 50-60. <b>TikTok LIVE:</b> çekim serbest ama kimlik, limit ve 5-15 iş günü inceleme var, pay yaklaşık yüzde 50.</li>
+        <li><b>Önerilen kademeli model:</b> yeni yayıncı ilk 60-90 gün ayda bir ödeme alır, kimlik zorunlu, hediyeler 7-14 gün bekler. Temiz geçmişi olan doğrulanmış yayıncı haftalık alır; "hızlı ödeme" vaadi burada devreye girer. Ajans üzerinden gelenlere aylık toplu ödeme ve prim.</li>
+        <li><b>Ödeme kuruluşuna gösterilecek paket:</b> izlenmesi düşük, hediyesi yüksek yayınlar otomatik incelemeye düşer; yeni hesaba günlük hediye limiti; büyük tutar gönderenden kimlik; boş ya da siyah ekran yayına hediye engeli; ödeme yalnız yayıncının kendi adına hesaba; yazılı aklama politikası.</li>
+        <li><b>Tahsilat ile ödeme ayrı:</b> uygulama içi satın almada parayı Apple ve Google topluyor, Türk ödeme kuruluşu esas olarak web yüklemesi için gerekli. Türk yayıncıya ödeme 20/B özel hesapla yapılırsa (banka yüzde 15 stopaj keser) akış bankalar gözünde temiz görünür.</li>
+        <li><b>Yayıncı nereden:</b> Bigo kapanınca açıkta kalan ajanslar ve TikTok LIVE ajansları; global için LiveMe, Tango, Poppo benzeri platformlar. Kapanan platformların içerik alışkanlığını almamak şart, yoksa aynı engel Hypizo'ya da gelir.</li>
+      </ul>
+      <p><b>Soracaklarımız:</b></p>
+      <ol>
+        <li>Hangi ödeme kuruluşları reddetti, tahsilat için mi ödeme için mi, gerekçe verdiler mi?</li>
+        <li>Ödeme Türkiye'deki şirketten mi, yurt dışından mı yapılacak? Yabancı yayıncıya hangi kanalla?</li>
+        <li>Satın alma uygulama içinden mi, webden mi, ikisi birden mi?</li>
+        <li>Yayıncıya maaş ya da garanti verilecek mi, yalnız hediye payı mı? Pay oranı ne?</li>
+        <li>Moderasyon ve aklama takibini kim yönetecek?</li>
+      </ol>
+      <p class="bk-muted">Rakamlar kamuya açık kaynaklardan; ödeme ve vergi kısmı hukuki ya da mali görüş değil, uzman teyidi önerilir.</p>
+
+      <h2>3. Hypizo lansmanı: Pazartesi ne başlayabilir</h2>
+      <ul>
+        <li>Rahman Bey Pazartesi (21 Aralık) hareketlendirmek istiyor; efektler ve sunucu kapasitesi üzerinde çalışıyorlar.</li>
+        <li>14 Aralık testinden kalan üç ön şart: uygulamada canlı yayın yok, "kazancı çek" kapalı, Meta ve Apple Ads ölçümü yok. Bunlar olmadan izleyici reklamı boş vitrine para harcatır.</li>
+        <li><b>Önerimiz:</b> Pazartesi yayıncı tarafıyla başlayalım (ajans görüşmeleri, ilk yayıncı takvimi, yayıncı reklamları). İzleyici reklamı ölçüm ve kazanç çekimi açılınca. Ölçüm kurulumunun tarihini bu akşam isteyelim.</li>
+        <li>Pazar 20 Aralık Kapalıçarşı'da yüz yüze toplantı, Sercan da geliyor.</li>
+      </ul>
+
+      <h2>4. Kenan'ın sinematik videoları</h2>
+      <ul>
+        <li>9 dilde, dikey, kare, yatay ve 15 saniyelik sürümler; ayrıca organik için akıllı indirme linki. Emek iyi, teşekkür edelim.</li>
+        <li><b>Plan:</b> JamFixer ve Golfmatik Android'de mevcut ekran kayıtlarının yanına birkaçını ekleyip 1 hafta yan yana koşturalım, yükleme başı maliyet ve indirme oranına göre karar verelim.</li>
+        <li>Meta ve TikTok uygulama kampanyaları: hesaplar hazır, ölçüm netleşince bu videolarla açılır.</li>
+      </ul>
+
+      <h2>5. iOS</h2>
+      <ul>
+        <li>Google'da iOS yüklemesi pahalı kaldı (10-15 Aralık JamFixer iOS <span class="bk-num" data-draw="n7" data-oyun="JamFixer" data-platform="iOS" data-source="oyun7" data-field="CPI" data-where="Oyun=JamFixer&amp;Platform=iOS">—</span> TL), bu yüzden 15 Aralık'ta durduruldu.</li>
+        <li>Apple Ads hesabı ve Tenjin bağlantısı hazır. Öneri: BAE ve KSA ile küçük bütçeyle başlamak; bütçe onayı bu akşam.</li>
+        <li>JamFixer iOS için Tenjin'de SKAN onayı geldi, dönüşüm değeri tablosu hazır. Sabah Buska'ya sorduk: olaylar Tenjin'e de gidiyor mu, LevelPlay geliri bağlı mı. Cevap gelince yüklenir.</li>
+      </ul>
+
+      <h2>6. Buska'dan bekleyenler</h2>
+      <ul>
+        <li>Arrow Warden 20-30 saniyelik oynanış kaydı ve Play Console mağaza sayfası düzenleme yetkisi (14 Aralık'tan beri).</li>
+        <li>Google reklamveren doğrulaması: son gün 1 Ocak (Splashbeard hesabında 11 Ocak). DUNS şart değil, vergi levhası yeterli.</li>
+        <li>Oyunların gelir verisi (1. maddede).</li>
+        <li>Disk Futbolu'nun reklam sırası ve Kıraathane'nin Play devri.</li>
+      </ul>
+
+      <h2>Önceki toplantılardan kararlar</h2>
+      <p><b>2 Aralık:</b> 1 milyon TL dağılımına (JamFixer yüzde 70, Golfmatik 12, Splashbeard 10, Arrow Warden 8) itiraz gelmedi. Yeni ülkeler Brezilya ve Meksika ile denenecek, Avrupa ikinci planda. Hypizo'da referans TikTok LIVE ve Bigo; kalabalık değil, hediye attıran yayıncı isteniyor; küçükten başlanacak.</p>
+      <p><b>9 Aralık:</b> Her bütçe artışından önce gruba yazılacak. iOS için Apple Ads. Hypizo'da ödeme altyapısı 7-10 gün, webden alana daha fazla jeton, influencer aylık 3-8 bin TL, lansman tarihi birlikte karar.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+{
+  const L = d3.formatLocale({decimal: ',', thousands: '.', grouping: [3], currency: ['', '']});
+  const f0 = L.format(',.0f'), f2 = L.format(',.2f');
+  const OY = ['JamFixer', 'Golfmatik', 'Splashbeard', 'Arrow Warden', 'Orbit Dispatch'];
+  const VARS = {oyun: '', platform: '', bas: '2026-12-10', bit: '2026-12-16'};
+  const P = () => Object.assign({}, VARS, dash.params());
+  const ok = (r, p) => r.Tarih >= p.bas && r.Tarih <= p.bit && (!p.oyun || r.Oyun === p.oyun) && (!p.platform || r.Platform === p.platform);
+  const topla = (rs) => {
+    const s = {Harcama: 0, Yukleme: 0, Tiklama: 0, Gosterim: 0};
+    rs.forEach((r) => { for (const k in s) s[k] += +r[k] || 0; });
+    s.CPI = s.Yukleme ? +(s.Harcama / s.Yukleme).toFixed(2) : null;
+    s.Oran = s.Tiklama ? Math.round(100 * s.Yukleme / s.Tiklama) : null;
+    s.Harcama = Math.round(s.Harcama);
+    return s;
+  };
+  const gun = (d, n) => d3.utcFormat('%Y-%m-%d')(d3.utcDay.offset(new Date(d + 'T00:00:00Z'), n));
+  window.BK = {L, f0, f2, OY, P, metrik: 'Yukleme'};
+
+  dash.calc('donem', {inputs: ['gads'], title: 'Seçili dönem ve önceki eşit dönem',
+    description: 'Filtrelere göre toplam harcama, yükleme, yükleme başı maliyet ve tıklayanın indirme oranı; önceki eşit uzunluktaki dönemle yüzde değişim (önceki dönem yarıdan az harcadıysa boş).',
+    fn: (gads) => {
+      const p = P();
+      const n = d3.utcDay.count(new Date(p.bas + 'T00:00:00Z'), new Date(p.bit + 'T00:00:00Z')) + 1;
+      const q = Object.assign({}, p, {bas: gun(p.bas, -n), bit: gun(p.bas, -1)});
+      const a = topla(gads.filter((r) => ok(r, p))), b = topla(gads.filter((r) => ok(r, q)));
+      const kiyas = a.Harcama > 0 && b.Harcama >= 0.5 * a.Harcama;
+      const d = (x, y) => (kiyas && x != null && y) ? Math.round(100 * (x - y) / y) : null;
+      return [
+        Object.assign({Kapsam: 'Seçili', Bas: p.bas, Bit: p.bit, Gun: n}, a, {d_Harcama: d(a.Harcama, b.Harcama), d_Yukleme: d(a.Yukleme, b.Yukleme), d_CPI: d(a.CPI, b.CPI), d_Oran: d(a.Oran, b.Oran)}),
+        Object.assign({Kapsam: 'Önceki', Bas: q.bas, Bit: q.bit, Gun: n}, b)
+      ];
+    }});
+
+  dash.calc('tablo', {inputs: ['gads', 'kampanya'], title: 'Oyun, platform ve ülke kırılımı',
+    description: 'Seçili dönemde oyun, platform ve ülke başına harcama, yükleme ve yükleme başı maliyet; hedef ve günlük bütçe kampanya listesinden.',
+    fn: (gads, kampanya) => {
+      const p = P(), m = new Map();
+      gads.filter((r) => ok(r, p)).forEach((r) => { const k = [r.Oyun, r.Platform, r.Ulke].join('|'); if (!m.has(k)) m.set(k, []); m.get(k).push(r); });
+      return [...m].map(([k, rs]) => {
+        const [Oyun, Platform, Ulke] = k.split('|');
+        const s = topla(rs);
+        const ks = kampanya.filter((c) => c.Oyun === Oyun && c.Platform === Platform && c.Ulke === Ulke);
+        const Hedef = ks.length ? +ks[0].Hedef_CPI : null;
+        const Butce = d3.sum(ks, (c) => +c.Gunluk_butce);
+        const acik = ks.some((c) => c.Durum === 'Açık');
+        const Durum = !acik ? 'Kapalı' : s.CPI == null ? 'Veri yok' : (s.CPI <= Hedef ? 'Hedef altında' : 'Hedef üstünde');
+        return {Oyun, Platform, Ulke, Harcama: s.Harcama, Yukleme: s.Yukleme, CPI: s.CPI, Hedef, Butce, Durum};
+      }).sort((a, b) => OY.indexOf(a.Oyun) - OY.indexOf(b.Oyun) || b.Harcama - a.Harcama);
+    }});
+
+  dash.calc('oyunlar', {inputs: ['gads', 'kampanya'], title: 'Oyun başına bütçe ve yükleme payı',
+    description: 'Seçili dönem ve platformda oyun başına harcama, yükleme, maliyet ve yükleme payı; bugünkü açık kampanyaların günlük bütçe payı.',
+    fn: (gads, kampanya) => {
+      const p = Object.assign(P(), {oyun: ''});
+      const rs = gads.filter((r) => ok(r, p));
+      const acik = kampanya.filter((c) => c.Durum === 'Açık' && (!p.platform || c.Platform === p.platform));
+      const tb = d3.sum(acik, (c) => +c.Gunluk_butce), ty = d3.sum(rs, (r) => +r.Yukleme);
+      return OY.map((Oyun) => {
+        const s = topla(rs.filter((r) => r.Oyun === Oyun));
+        const Butce = d3.sum(acik.filter((c) => c.Oyun === Oyun), (c) => +c.Gunluk_butce);
+        return {Oyun, Harcama: s.Harcama, Yukleme: s.Yukleme, CPI: s.CPI, Butce,
+          Butce_pay: tb ? Math.round(100 * Butce / tb) : 0, Yukleme_pay: ty ? Math.round(100 * s.Yukleme / ty) : 0};
+      });
+    }});
+
+  dash.calc('gunluk', {inputs: ['gads'], title: 'Günlük, oyun başına',
+    description: 'Seçili dönem ve filtrelerde gün ve oyun başına harcama, yükleme ve yükleme başı maliyet.',
+    fn: (gads) => {
+      const p = P(), m = new Map();
+      gads.filter((r) => ok(r, p)).forEach((r) => { const k = r.Tarih + '|' + r.Oyun; if (!m.has(k)) m.set(k, []); m.get(k).push(r); });
+      return [...m].map(([k, rs]) => { const [Tarih, Oyun] = k.split('|'); const s = topla(rs); return {Tarih, Oyun, Harcama: s.Harcama, Yukleme: s.Yukleme, CPI: s.CPI}; })
+        .sort((a, b) => a.Tarih < b.Tarih ? -1 : 1);
+    }});
+
+  dash.calc('oyun7', {inputs: ['gads'], title: 'Son 7 tam gün (10-16 Aralık), oyun ve platform',
+    description: 'Toplantı notlarındaki maliyetler: 10-16 Aralık arası oyun ve platform başına harcama, yükleme ve yükleme başı maliyet. Filtrelerden bağımsız.',
+    fn: (gads) => {
+      const rs = gads.filter((r) => r.Tarih >= '2026-12-10' && r.Tarih <= '2026-12-16'), out = [];
+      OY.forEach((Oyun) => ['Android', 'iOS'].forEach((Platform) => {
+        const x = rs.filter((r) => r.Oyun === Oyun && r.Platform === Platform);
+        if (x.length) { const s = topla(x); out.push({Oyun, Platform, Harcama: s.Harcama, Yukleme: s.Yukleme, CPI: s.CPI}); }
+      }));
+      return out;
+    }});
+
+  dash.calc('butce', {inputs: ['kampanya'], title: 'Bugünkü günlük toplam bütçe',
+    description: 'Açık kampanyaların günlük bütçeleri toplamı (TL).',
+    fn: (kampanya) => d3.sum(kampanya.filter((c) => c.Durum === 'Açık'), (c) => +c.Gunluk_butce)});
+}
+</script>
+
+<script>
+{
+  const {f0, f2, OY, P} = window.BK;
+  const set = (el, ids, text) => {
+    const st = ids.map((i) => dash.data(i).status);
+    if (st.includes('loading')) return;
+    el.classList.remove('dash-skeleton');
+    el.textContent = st.every((s) => s === 'ok') ? text() : '—';
+  };
+  const sec = () => dash.data('donem').data?.find((r) => r.Kapsam === 'Seçili');
+  const deg = (el, k, iyi) => set(el, ['donem'], () => {
+    const v = sec()?.[k];
+    el.className = '';
+    if (v == null) return 'karşılaştırma yok';
+    if (v !== 0) el.className = ((v > 0) === iyi) ? 'bk-up' : 'bk-down';
+    return (v > 0 ? '+' : '') + v + '%';
+  });
+  const tarih = (s) => { const [y, m, d] = s.split('-'); return +d + ' ' + ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'][+m - 1] + (y !== '2026' ? ' ' + y : ''); };
+
+  dash.draw('c-harcama', (el) => set(el, ['donem'], () => f0(sec().Harcama)));
+  dash.draw('c-yukleme', (el) => set(el, ['donem'], () => f0(sec().Yukleme)));
+  dash.draw('c-cpi', (el) => set(el, ['donem'], () => sec().CPI == null ? '—' : f2(sec().CPI)));
+  dash.draw('c-lider', (el) => set(el, ['oyunlar'], () => {
+    const r = dash.data('oyunlar').data.filter((x) => x.Yukleme >= 50 && x.CPI != null).sort((a, b) => a.CPI - b.CPI)[0];
+    return r ? r.Oyun + ' (' + f2(r.CPI) + ' TL)' : 'için yeterli veri yok';
+  }));
+  dash.draw('k-harcama', (el) => set(el, ['donem'], () => f0(sec().Harcama)));
+  dash.draw('k-yukleme', (el) => set(el, ['donem'], () => f0(sec().Yukleme)));
+  dash.draw('k-cpi', (el) => set(el, ['donem'], () => sec().CPI == null ? '—' : f2(sec().CPI)));
+  dash.draw('k-oran', (el) => set(el, ['donem'], () => sec().Oran == null ? '—' : String(sec().Oran)));
+  dash.draw('d-harcama', (el) => deg(el, 'd_Harcama', true));
+  dash.draw('d-yukleme', (el) => deg(el, 'd_Yukleme', true));
+  dash.draw('d-cpi', (el) => deg(el, 'd_CPI', false));
+  dash.draw('d-oran', (el) => deg(el, 'd_Oran', true));
+  dash.draw('k-donem', (el) => { const p = P(); el.textContent = tarih(p.bas) + ' - ' + tarih(p.bit) + (p.oyun ? ', ' + p.oyun : '') + (p.platform ? ', ' + p.platform : ''); });
+  dash.draw('n-butce', (el) => set(el, ['butce'], () => f0(dash.data('butce').data)));
+  dash.draw('n7', (el) => set(el, ['oyun7'], () => {
+    const r = dash.data('oyun7').data.find((x) => x.Oyun === el.dataset.oyun && x.Platform === el.dataset.platform);
+    return r && r.CPI != null ? f2(r.CPI) : '—';
+  }));
+
+  dash.draw('pay', (el) => {
+    const g = dash.data('oyunlar');
+    if (g.status === 'loading') return;
+    el.classList.remove('dash-skeleton');
+    el.replaceChildren();
+    if (g.status !== 'ok') { el.textContent = g.status === 'error' ? 'Veri yüklenemedi.' : '—'; return; }
+    g.data.forEach((r, i) => {
+      const row = document.createElement('div'); row.className = 'bk-payrow';
+      const ad = document.createElement('div'); ad.textContent = r.Oyun;
+      const bars = document.createElement('div'); bars.className = 'bk-bars';
+      [['Butce_pay', 'bütçe', 0.45], ['Yukleme_pay', 'yükleme', 1]].forEach(([k, lab, op]) => {
+        const line = document.createElement('div'); line.style.cssText = 'display:flex;align-items:center;gap:8px';
+        const b = document.createElement('div'); b.className = 'bk-bar';
+        b.style.cssText = 'width:' + Math.max(r[k], 0.5) + '%;background:' + dash.colors[i % dash.colors.length] + ';opacity:' + op;
+        const t = document.createElement('span'); t.className = 'bk-muted'; t.style.whiteSpace = 'nowrap';
+        t.textContent = '%' + r[k] + ' ' + lab;
+        line.append(b, t); bars.append(line);
+      });
+      row.append(ad, bars); el.append(row);
+    });
+  });
+
+  dash.draw('gunluk', (el) => {
+    const g = dash.data('gunluk');
+    if (g.status === 'loading') return;
+    el.classList.remove('dash-skeleton');
+    el.replaceChildren();
+    if (g.status !== 'ok') { el.textContent = g.status === 'error' ? 'Veri yüklenemedi.' : '—'; return; }
+    const met = window.BK.metrik, p = P();
+    const ad = {Yukleme: 'Yükleme', Harcama: 'Harcama (TL)', CPI: 'Yükleme başı (TL)'}[met];
+    const gunler = d3.utcDay.range(new Date(p.bas + 'T00:00:00Z'), d3.utcDay.offset(new Date(p.bit + 'T00:00:00Z'), 1));
+    const by = d3.group(g.data, (r) => r.Oyun);
+    const seri = OY.filter((o) => by.has(o)).map((o) => {
+      const m = new Map(by.get(o).map((r) => [r.Tarih, r]));
+      return {o, c: dash.colors[OY.indexOf(o) % dash.colors.length], v: gunler.map((d) => { const r = m.get(d3.utcFormat('%Y-%m-%d')(d)); return {d, v: r ? r[met] : null, r}; })};
+    });
+    const leg = document.createElement('div'); leg.className = 'bk-legend';
+    seri.forEach((s) => { const i = document.createElement('span'); const sw = document.createElement('span'); sw.className = 'bk-sw'; sw.style.background = s.c; i.append(sw, s.o); leg.append(i); });
+    el.append(leg);
+    if (!seri.length) { const e = document.createElement('p'); e.className = 'bk-muted'; e.textContent = 'Bu dönemde reklam yok.'; el.append(e); return; }
+    const W = el.clientWidth || 600, H = 260, m = {t: 8, r: 12, b: 26, l: 46};
+    const x = d3.scaleUtc().domain(d3.extent(gunler)).range([m.l, W - m.r]);
+    const ymax = d3.max(seri, (s) => d3.max(s.v, (q) => q.v)) || 1;
+    const y = d3.scaleLinear().domain([0, ymax]).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Günlük ' + ad + ', oyun başına çizgi grafik');
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.min(gunler.length, Math.floor(W / 80)))).tickFormat(d3.utcFormat('%d.%m')).tickSizeOuter(0))
+      .call((a) => a.selectAll('line,path').style('stroke', 'var(--cds-chart-axis)'));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(window.BK.L.format('~s')).tickSize(-(W - m.l - m.r)))
+      .call((a) => { a.select('.domain').remove(); a.selectAll('line').style('stroke', 'var(--cds-chart-grid)'); });
+    const line = d3.line().defined((q) => q.v != null).x((q) => x(q.d)).y((q) => y(q.v));
+    seri.forEach((s) => {
+      svg.append('path').attr('d', line(s.v)).attr('fill', 'none').style('stroke', s.c).attr('stroke-width', 2);
+      svg.append('g').selectAll('circle').data(s.v.filter((q) => q.v != null)).join('circle').attr('cx', (q) => x(q.d)).attr('cy', (q) => y(q.v)).attr('r', gunler.length > 25 ? 2 : 3).style('fill', s.c);
+    });
+    const tip = document.createElement('div'); tip.className = 'bk-tip'; tip.hidden = true; el.append(tip);
+    const hl = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').style('display', 'none');
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px] = d3.pointer(ev);
+        const d = d3.utcDay.round(x.invert(px)), ds = d3.utcFormat('%Y-%m-%d')(d);
+        hl.style('display', null).attr('x1', x(d)).attr('x2', x(d));
+        tip.replaceChildren();
+        const h = document.createElement('b'); h.textContent = tarih(ds); tip.append(h);
+        let any = false;
+        seri.forEach((s) => { const q = s.v.find((z) => +z.d === +d); if (q && q.r) { any = true; const l = document.createElement('div'); l.textContent = s.o + ': ' + window.BK.f0(q.r.Yukleme) + ' yükleme, ' + window.BK.f0(q.r.Harcama) + ' TL' + (q.r.CPI != null ? ', ' + window.BK.f2(q.r.CPI) + ' TL/yükleme' : ''); l.style.borderLeft = '3px solid ' + s.c; l.style.paddingLeft = '6px'; tip.append(l); } });
+        if (!any) { const l = document.createElement('div'); l.textContent = 'Reklam yok'; tip.append(l); }
+        tip.hidden = false;
+        const tw = tip.offsetWidth, left = x(d) + 12 + tw > W ? x(d) - tw - 12 : x(d) + 12;
+        tip.style.left = Math.max(0, left) + 'px'; tip.style.top = (leg.offsetHeight + 8) + 'px';
+      })
+      .on('pointerleave', () => { tip.hidden = true; hl.style('display', 'none'); });
+  });
+
+  const tablo = (el, id, cols) => {
+    const g = dash.data(id);
+    el.replaceChildren();
+    if (g.status !== 'ok') { if (g.status === 'error') { const tr = el.insertRow(); const td = tr.insertCell(); td.colSpan = cols.length; td.textContent = 'Veri yüklenemedi.'; } return; }
+    g.data.forEach((r) => { const tr = el.insertRow(); cols.forEach((c) => { const td = tr.insertCell(); c(td, r, tr); }); });
+  };
+  const tag = (td, txt, cls) => { const s = document.createElement('span'); s.className = 'bk-tag ' + cls; s.textContent = txt; td.append(s); };
+  const tx = (k, fmt) => (td, r) => { td.textContent = r[k] == null || r[k] === '' ? '' : (fmt ? fmt(r[k]) : r[k]); };
+  const nx = (k, fmt) => (td, r) => { td.className = 'n'; td.textContent = r[k] == null ? '' : fmt(r[k]); };
+  dash.draw('tablo', (el) => tablo(el, 'tablo', [tx('Oyun'), tx('Platform'), tx('Ulke'), nx('Harcama', f0), nx('Yukleme', f0), nx('CPI', f2), nx('Hedef', f0), nx('Butce', (v) => v ? f0(v) : 'kapalı'),
+    (td, r) => tag(td, r.Durum, r.Durum === 'Hedef altında' ? 'ok' : r.Durum === 'Hedef üstünde' ? 'bad' : '')]));
+  const bugun = d3.timeFormat('%Y-%m-%d')(new Date());
+  dash.draw('yol', (el) => tablo(el, 'yol', [(td, r, tr) => { td.textContent = tarih(r.Tarih); td.style.whiteSpace = 'nowrap'; if (r.Durum === 'Tamam') tr.className = 'gecmis'; }, tx('Alan'), tx('Adim'), tx('Kim'),
+    (td, r) => tag(td, r.Durum, r.Durum === 'Tamam' ? 'ok' : r.Durum === 'Risk' ? 'bad' : r.Durum === 'Bekliyor' ? 'warn' : '')]));
+  dash.draw('isler', (el) => tablo(el, 'isler', [tx('Kim'), tx('Is'), (td, r) => tag(td, r.Durum, r.Durum === 'Tamam' || r.Durum === 'Hazır' ? 'ok' : r.Durum === 'Yok' ? 'bad' : r.Durum === 'Bekliyor' ? 'warn' : ''), tx('Not')]));
+  window.BK.bugun = bugun;
+}
+</script>
+
+<script>
+{
+  const {P} = window.BK;
+  const sekme = (id) => {
+    document.querySelectorAll('.bk-tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === id)));
+    document.querySelectorAll('.bk-sec').forEach((s) => { s.hidden = s.id !== id; });
+  };
+  document.querySelectorAll('.bk-tab').forEach((b) => b.addEventListener('click', () => { sekme(b.dataset.tab); dash.setLink(b.dataset.tab); }));
+  const h = location.hash.slice(1);
+  if (['performans', 'planlar', 'notlar'].includes(h)) sekme(h);
+
+  document.querySelectorAll('#f-oyun').forEach((s) => s.addEventListener('change', () => dash.setParams({oyun: s.value})));
+  document.querySelectorAll('#f-platform').forEach((s) => s.addEventListener('change', () => dash.setParams({platform: s.value})));
+  document.querySelectorAll('#f-metrik').forEach((s) => s.addEventListener('change', () => { window.BK.metrik = s.value; dash.draw('gunluk'); }));
+  ['bas', 'bit'].forEach((k) => document.querySelectorAll('#f-' + k).forEach((i) => {
+    i.addEventListener('change', () => { if (i.value && i.validity.valid) { const p = P(); const v = Object.assign({}, p, {[k]: i.value}); if (v.bas <= v.bit) dash.setParams({[k]: i.value}); } });
+    i.addEventListener('blur', () => { i.value = P()[k]; });
+  }));
+  document.querySelectorAll('.bk-chip').forEach((b) => b.addEventListener('click', () => dash.setParams({bas: b.dataset.bas, bit: b.dataset.bit})));
+  dash.onData(() => {
+    const p = P();
+    document.querySelectorAll('#f-oyun').forEach((s) => { s.value = p.oyun; });
+    document.querySelectorAll('#f-platform').forEach((s) => { s.value = p.platform; });
+    ['bas', 'bit'].forEach((k) => document.querySelectorAll('#f-' + k).forEach((i) => { if (document.activeElement !== i) i.value = p[k]; }));
+    document.querySelectorAll('.bk-chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.bas === p.bas && b.dataset.bit === p.bit)));
+  });
+  let acik = null;
+  window.addEventListener('beforeprint', () => { acik = [...document.querySelectorAll('.bk-sec')].filter((s) => !s.hidden).map((s) => s.id); document.querySelectorAll('.bk-sec').forEach((s) => { s.hidden = false; }); });
+  window.addEventListener('afterprint', () => { if (acik) document.querySelectorAll('.bk-sec').forEach((s) => { s.hidden = !acik.includes(s.id); }); });
+}
+</script>
+
+<script>window.__dashStart()</script>
+</body></html>
