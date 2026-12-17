@@ -422,7 +422,7 @@ body>.bk{max-width:1100px;margin:0 auto;padding:28px 18px 60px}
       const al = (k) => { if (!m.has(k)) m.set(k, {Harcama: 0, Gelir: 0}); return m.get(k); };
       gads.filter((r) => ok(r, p)).forEach((r) => { al(r.Oyun + '|' + r.Platform).Harcama += +r.Harcama || 0; });
       gelir.filter((r) => ok(r, p)).forEach((r) => { al(r.Oyun + '|' + r.Platform).Gelir += +r.Gelir || 0; });
-      return [...m].map(([k, v]) => { const [Oyun, Platform] = k.split('|'); return {Oyun, Platform, Harcama: Math.round(v.Harcama), Gelir: Math.round(v.Gelir)}; })
+      return [...m].map(([k, v]) => { const [Oyun, Platform] = k.split('|'); return {Oyun, Platform, Harcama: +v.Harcama.toFixed(2), Gelir: +v.Gelir.toFixed(2)}; })
         .sort((a, b) => OY.indexOf(a.Oyun) - OY.indexOf(b.Oyun) || (a.Platform < b.Platform ? -1 : 1));
     }});
 
